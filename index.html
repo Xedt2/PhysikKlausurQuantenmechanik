@@ -6,542 +6,125 @@
 <title>Physik Abitur — Quantenphysik</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg: #0a0e1a;
-  --bg2: #0f1526;
-  --bg3: #151c30;
-  --panel: #1a2235;
-  --panel2: #1e2840;
-  --border: #2a3550;
-  --border2: #334268;
-  --accent: #4fc3f7;
-  --accent2: #00e5ff;
-  --gold: #ffd54f;
-  --green: #69f0ae;
-  --red: #ff5252;
-  --purple: #ce93d8;
-  --orange: #ffb74d;
-  --text: #e8edf5;
-  --text2: #9aadc4;
-  --text3: #6b7fa0;
-  --formula-bg: #0d1e3a;
-  --formula-border: #1e5799;
-  --radius: 12px;
-}
-* { margin:0; padding:0; box-sizing:border-box; }
-
-html { scroll-behavior: smooth; }
-
-body {
-  font-family: 'DM Sans', sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  display: flex;
-  min-height: 100vh;
-  overflow-x: hidden;
-}
-
-/* ── STARS BACKGROUND ── */
-body::before {
-  content: '';
-  position: fixed; inset: 0;
-  background-image:
-    radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,0.15) 0%, transparent 100%),
-    radial-gradient(1px 1px at 80% 10%, rgba(255,255,255,0.1) 0%, transparent 100%),
-    radial-gradient(1px 1px at 50% 70%, rgba(255,255,255,0.12) 0%, transparent 100%),
-    radial-gradient(1px 1px at 10% 80%, rgba(255,255,255,0.08) 0%, transparent 100%),
-    radial-gradient(1px 1px at 90% 60%, rgba(255,255,255,0.1) 0%, transparent 100%);
-  pointer-events: none; z-index: 0;
-}
-
-/* ── SIDEBAR ── */
-#sidebar {
-  position: fixed;
-  top: 0; left: 0;
-  width: 300px;
-  height: 100vh;
-  background: linear-gradient(180deg, #0c1220 0%, #0a0e1a 100%);
-  border-right: 1px solid var(--border);
-  overflow-y: auto;
-  z-index: 100;
-  display: flex;
-  flex-direction: column;
-}
-#sidebar::-webkit-scrollbar { width: 4px; }
-#sidebar::-webkit-scrollbar-track { background: transparent; }
-#sidebar::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
-
-.sidebar-header {
-  padding: 28px 24px 20px;
-  border-bottom: 1px solid var(--border);
-}
-.sidebar-logo {
-  font-family: 'Space Mono', monospace;
-  font-size: 11px;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 8px;
-}
-.sidebar-title {
-  font-family: 'DM Serif Display', serif;
-  font-size: 22px;
-  color: var(--text);
-  line-height: 1.3;
-}
-.sidebar-sub {
-  font-size: 12px;
-  color: var(--text3);
-  margin-top: 6px;
-}
-
-.sidebar-progress {
-  padding: 12px 24px;
-  border-bottom: 1px solid var(--border);
-}
-.progress-label { font-size: 11px; color: var(--text3); margin-bottom: 6px; letter-spacing: 1px; text-transform: uppercase; }
-.progress-bar { height: 3px; background: var(--border); border-radius: 2px; overflow: hidden; }
-.progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 2px; transition: width 0.3s; width: 0%; }
-
-.nav-section { padding: 16px 24px 8px; }
-.nav-section-label {
-  font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
-  color: var(--text3); margin-bottom: 10px;
-}
-.nav-item {
-  display: flex; align-items: center; gap: 10px;
-  padding: 10px 12px;
-  border-radius: 8px;
-  cursor: pointer;
-  margin-bottom: 2px;
-  transition: all 0.2s;
-  text-decoration: none;
-  color: var(--text2);
-  font-size: 13.5px;
-  font-weight: 400;
-  position: relative;
-}
-.nav-item:hover { background: var(--panel); color: var(--text); }
-.nav-item.active { background: var(--panel2); color: var(--accent); }
-.nav-item.active::before {
-  content: '';
-  position: absolute; left: 0; top: 10%; bottom: 10%;
-  width: 3px; background: var(--accent);
-  border-radius: 0 2px 2px 0;
-}
-.nav-num {
-  font-family: 'Space Mono', monospace;
-  font-size: 10px; color: var(--text3);
-  min-width: 20px;
-}
-.nav-item.active .nav-num { color: var(--accent); }
-
-/* ── MAIN CONTENT ── */
-#main {
-  margin-left: 300px;
-  flex: 1;
-  position: relative;
-  z-index: 1;
-}
-
-/* ── HERO ── */
-.hero {
-  min-height: 100vh;
-  display: flex; flex-direction: column; justify-content: center;
-  padding: 80px 80px 60px;
-  position: relative;
-  overflow: hidden;
-}
-.hero::after {
-  content: 'ψ';
-  position: absolute; right: 80px; top: 50%; transform: translateY(-50%);
-  font-family: 'DM Serif Display', serif;
-  font-size: 320px;
-  color: rgba(79,195,247,0.04);
-  pointer-events: none;
-  line-height: 1;
-}
-.hero-tag {
-  font-family: 'Space Mono', monospace;
-  font-size: 11px; letter-spacing: 4px; text-transform: uppercase;
-  color: var(--accent); margin-bottom: 20px;
-  display: flex; align-items: center; gap: 12px;
-}
-.hero-tag::before { content: ''; width: 40px; height: 1px; background: var(--accent); }
-.hero-h1 {
-  font-family: 'DM Serif Display', serif;
-  font-size: clamp(52px, 6vw, 88px);
-  line-height: 1.05;
-  color: var(--text);
-  margin-bottom: 24px;
-}
-.hero-h1 em { font-style: italic; color: var(--accent); }
-.hero-desc {
-  font-size: 17px; color: var(--text2); max-width: 560px;
-  line-height: 1.7; margin-bottom: 48px;
-}
-.hero-cards {
-  display: flex; flex-wrap: wrap; gap: 12px;
-}
-.hero-card {
-  padding: 12px 20px;
-  border: 1px solid var(--border2);
-  border-radius: 8px;
-  font-size: 13px; color: var(--text2);
-  background: var(--panel);
-  cursor: pointer;
-  transition: all 0.2s;
-  display: flex; align-items: center; gap: 8px;
-}
-.hero-card:hover { border-color: var(--accent); color: var(--accent); background: var(--panel2); }
-.hero-card-num { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--text3); }
-
-/* ── SECTION WRAPPER ── */
-.topic-section {
-  padding: 80px 80px 60px;
-  border-top: 1px solid var(--border);
-  position: relative;
-}
-.topic-section:nth-child(even) { background: rgba(255,255,255,0.012); }
-
-.section-tag {
-  font-family: 'Space Mono', monospace;
-  font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
-  color: var(--accent); margin-bottom: 14px;
-  display: flex; align-items: center; gap: 10px;
-}
-.section-tag::before { content: ''; width: 30px; height: 1px; background: var(--accent); }
-
-.section-title {
-  font-family: 'DM Serif Display', serif;
-  font-size: clamp(34px, 4vw, 52px);
-  line-height: 1.1; margin-bottom: 12px;
-  color: var(--text);
-}
-.section-subtitle {
-  font-size: 15px; color: var(--text2); margin-bottom: 50px;
-  max-width: 600px; line-height: 1.6;
-  padding-bottom: 30px;
-  border-bottom: 1px solid var(--border);
-}
-
-/* ── CONTENT TYPOGRAPHY ── */
-h2.c-h2 {
-  font-family: 'DM Serif Display', serif;
-  font-size: 28px; color: var(--text);
-  margin: 48px 0 16px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--border);
-}
-h3.c-h3 {
-  font-size: 16px; font-weight: 600;
-  color: var(--accent); margin: 28px 0 10px;
-  text-transform: uppercase; letter-spacing: 1px;
-  font-family: 'Space Mono', monospace;
-}
-p.c-p {
-  font-size: 15.5px; line-height: 1.8;
-  color: var(--text2); margin-bottom: 16px;
-  max-width: 780px;
-}
-p.c-p strong { color: var(--text); font-weight: 600; }
-p.c-p em { color: var(--accent); font-style: normal; }
-
-/* ── FORMULA BLOCKS ── */
-.formula-block {
-  background: var(--formula-bg);
-  border: 1px solid var(--formula-border);
-  border-left: 4px solid var(--accent);
-  border-radius: var(--radius);
-  padding: 22px 28px;
-  margin: 24px 0;
-  position: relative;
-  overflow: hidden;
-  max-width: 780px;
-}
-.formula-block::before {
-  content: '';
-  position: absolute; top: 0; right: 0;
-  width: 160px; height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(79,195,247,0.03));
-  pointer-events: none;
-}
-.formula-main {
-  font-family: 'Space Mono', monospace;
-  font-size: 18px; color: var(--accent2);
-  margin-bottom: 8px;
-  letter-spacing: 0.5px;
-}
-.formula-desc {
-  font-size: 12.5px; color: var(--text3);
-  font-family: 'Space Mono', monospace;
-  line-height: 1.6;
-}
-.formula-label {
-  position: absolute; top: 10px; right: 14px;
-  font-size: 10px; color: var(--text3);
-  font-family: 'Space Mono', monospace;
-  letter-spacing: 1px; text-transform: uppercase;
-}
-
-/* ── INFO BOXES ── */
-.box {
-  border-radius: var(--radius);
-  padding: 20px 24px;
-  margin: 24px 0;
-  max-width: 780px;
-  border: 1px solid;
-  position: relative;
-  overflow: hidden;
-}
-.box-title {
-  font-family: 'Space Mono', monospace;
-  font-size: 11px; letter-spacing: 2px;
-  text-transform: uppercase; margin-bottom: 10px;
-  font-weight: 700;
-}
-.box-body { font-size: 14.5px; line-height: 1.75; }
-
-.box-gold { background: rgba(255,213,79,0.06); border-color: rgba(255,213,79,0.3); }
-.box-gold .box-title { color: var(--gold); }
-.box-gold .box-body { color: #d4b95a; }
-
-.box-green { background: rgba(105,240,174,0.05); border-color: rgba(105,240,174,0.25); }
-.box-green .box-title { color: var(--green); }
-.box-green .box-body { color: #7bc4a0; }
-
-.box-red { background: rgba(255,82,82,0.06); border-color: rgba(255,82,82,0.25); }
-.box-red .box-title { color: var(--red); }
-.box-red .box-body { color: #c47777; }
-
-.box-blue { background: rgba(79,195,247,0.05); border-color: rgba(79,195,247,0.2); }
-.box-blue .box-title { color: var(--accent); }
-.box-blue .box-body { color: var(--text2); }
-
-.box-purple { background: rgba(206,147,216,0.05); border-color: rgba(206,147,216,0.25); }
-.box-purple .box-title { color: var(--purple); }
-.box-purple .box-body { color: #a077a8; }
-
-/* ── BULLET LISTS ── */
-.c-list { max-width: 780px; margin: 12px 0 20px; }
-.c-list li {
-  display: flex; gap: 14px;
-  font-size: 15px; line-height: 1.75;
-  color: var(--text2); padding: 6px 0;
-  border-bottom: 1px solid rgba(255,255,255,0.04);
-  list-style: none;
-}
-.c-list li:last-child { border-bottom: none; }
-.c-list li::before {
-  content: '→';
-  color: var(--accent); font-family: 'Space Mono', monospace;
-  font-size: 13px; margin-top: 2px; flex-shrink: 0;
-}
-.c-list li strong { color: var(--text); font-weight: 600; }
-
-/* ── TABLE ── */
-.c-table-wrap { overflow-x: auto; margin: 20px 0; max-width: 780px; }
-.c-table {
-  width: 100%; border-collapse: collapse;
-  font-size: 14px;
-}
-.c-table th {
-  background: var(--panel2);
-  color: var(--accent); font-family: 'Space Mono', monospace;
-  font-size: 11px; letter-spacing: 1px; text-transform: uppercase;
-  padding: 12px 16px; text-align: left;
-  border-bottom: 1px solid var(--border2);
-}
-.c-table td {
-  padding: 11px 16px; color: var(--text2);
-  border-bottom: 1px solid var(--border);
-  vertical-align: top;
-}
-.c-table td:first-child {
-  font-family: 'Space Mono', monospace;
-  color: var(--text); font-size: 13px;
-}
-.c-table tr:hover td { background: rgba(255,255,255,0.02); }
-
-/* ── EXPERIMENT BOX (special) ── */
-.exp-box {
-  background: linear-gradient(135deg, rgba(105,240,174,0.05), rgba(0,229,255,0.03));
-  border: 1px solid rgba(105,240,174,0.2);
-  border-radius: var(--radius);
-  padding: 0; margin: 28px 0;
-  max-width: 780px; overflow: hidden;
-}
-.exp-header {
-  background: rgba(105,240,174,0.1);
-  padding: 14px 24px;
-  display: flex; align-items: center; gap: 12px;
-  border-bottom: 1px solid rgba(105,240,174,0.15);
-}
-.exp-icon { font-size: 20px; }
-.exp-title { font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--green); }
-.exp-body { padding: 20px 24px; font-size: 14.5px; color: var(--text2); line-height: 1.8; }
-.exp-body strong { color: var(--text); }
-
-/* ── TWO COLUMN GRID ── */
-.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 20px 0; max-width: 780px; }
-.col-card {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 20px;
-}
-.col-card h4 { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 8px; }
-.col-card p { font-size: 13.5px; color: var(--text2); line-height: 1.7; }
-
-/* ── ENERGY DIAGRAM ── */
-.energy-diagram {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 30px 40px;
-  margin: 24px 0; max-width: 500px;
-  font-family: 'Space Mono', monospace;
-}
-.energy-level {
-  display: flex; align-items: center; gap: 16px;
-  margin-bottom: 4px; position: relative;
-}
-.level-line {
-  flex: 1; height: 2px;
-  border-top: 2px solid var(--accent);
-}
-.level-label { font-size: 12px; color: var(--text2); min-width: 90px; }
-.level-energy { font-size: 12px; color: var(--gold); min-width: 80px; text-align: right; }
-.level-gap {
-  height: 24px; display: flex; align-items: center; gap: 16px;
-}
-.level-gap-arrow {
-  flex: 1; display: flex; align-items: center; justify-content: center;
-  color: var(--text3); font-size: 11px;
-}
-
-/* ── QUOTE / HIGHLIGHT ── */
-.highlight-quote {
-  border-left: 3px solid var(--accent);
-  padding: 16px 24px;
-  margin: 24px 0; max-width: 780px;
-  background: rgba(79,195,247,0.04);
-  border-radius: 0 8px 8px 0;
-  font-size: 16px; color: var(--text);
-  font-family: 'DM Serif Display', serif;
-  font-style: italic;
-  line-height: 1.6;
-}
-
-/* ── SECTION DIVIDER ── */
-.s-divider {
-  display: flex; align-items: center; gap: 20px;
-  margin: 50px 0 36px;
-}
-.s-divider-line { flex: 1; height: 1px; background: var(--border); }
-.s-divider-text {
-  font-family: 'Space Mono', monospace;
-  font-size: 10px; color: var(--text3); letter-spacing: 2px; text-transform: uppercase;
-}
-
-/* ── FORMULA SHEET GRID ── */
-.formula-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; margin: 20px 0; }
-.formula-card {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 16px 20px;
-  border-top: 3px solid var(--accent);
-}
-.formula-card-title { font-size: 11px; color: var(--text3); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 10px; font-family: 'Space Mono', monospace; }
-.formula-card-eq { font-family: 'Space Mono', monospace; font-size: 15px; color: var(--accent2); margin-bottom: 6px; }
-.formula-card-desc { font-size: 12px; color: var(--text3); line-height: 1.6; }
-
-/* ── CONSTANTS TABLE ── */
-.const-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; margin: 16px 0; }
-.const-card {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 8px; padding: 14px 18px;
-  display: flex; flex-direction: column; gap: 4px;
-}
-.const-symbol { font-family: 'Space Mono', monospace; font-size: 18px; color: var(--accent); }
-.const-value { font-family: 'Space Mono', monospace; font-size: 12px; color: var(--gold); }
-.const-name { font-size: 12px; color: var(--text3); }
-
-/* ── SCROLLBAR ── */
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
-
-/* ── TOP NAV ── */
-.top-bar {
-  position: sticky; top: 0; z-index: 50;
-  background: rgba(10,14,26,0.9);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
-  padding: 12px 80px;
-  display: flex; align-items: center; justify-content: space-between;
-}
-.top-bar-title { font-family: 'Space Mono', monospace; font-size: 11px; color: var(--text3); letter-spacing: 2px; text-transform: uppercase; }
-.top-bar-section { font-size: 13px; color: var(--text2); }
-
-/* ── STEP-BY-STEP ── */
-.steps { max-width: 780px; margin: 20px 0; }
-.step {
-  display: flex; gap: 20px;
-  padding: 16px 0;
-  border-bottom: 1px solid var(--border);
-}
-.step:last-child { border-bottom: none; }
-.step-num {
-  width: 32px; height: 32px; flex-shrink: 0;
-  background: var(--panel2);
-  border: 1px solid var(--border2);
-  border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  font-family: 'Space Mono', monospace;
-  font-size: 12px; color: var(--accent);
-}
-.step-content { flex: 1; }
-.step-title { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
-.step-desc { font-size: 14px; color: var(--text2); line-height: 1.7; }
-
-/* ── COMPARISON ── */
-.compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin: 20px 0; max-width: 780px; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); }
-.compare-cell { padding: 16px 20px; background: var(--panel); }
-.compare-cell.header { background: var(--panel2); }
-.compare-cell h4 { font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; }
-.compare-cell.klassisch h4 { color: var(--orange); }
-.compare-cell.quantum h4 { color: var(--accent); }
-.compare-cell p { font-size: 13.5px; color: var(--text2); line-height: 1.6; }
-
-/* ── ANIMATIONS ── */
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-.topic-section { animation: fadeInUp 0.5s ease both; }
-.hero { animation: fadeInUp 0.7s ease both; }
-
-/* MOBILE */
-@media (max-width: 900px) {
-  #sidebar { display: none; }
-  #main { margin-left: 0; }
-  .hero, .topic-section { padding: 50px 24px; }
-  .top-bar { padding: 12px 24px; }
-  .two-col, .compare-grid { grid-template-columns: 1fr; }
-}
+:root{--bg:#0a0e1a;--bg2:#0f1526;--bg3:#151c30;--panel:#1a2235;--panel2:#1e2840;--border:#2a3550;--border2:#334268;--accent:#4fc3f7;--accent2:#00e5ff;--gold:#ffd54f;--green:#69f0ae;--red:#ff5252;--purple:#ce93d8;--orange:#ffb74d;--text:#e8edf5;--text2:#9aadc4;--text3:#6b7fa0;--formula-bg:#0d1e3a;--formula-border:#1e5799;--radius:12px}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);display:flex;min-height:100vh;overflow-x:hidden}
+#sidebar{position:fixed;top:0;left:0;width:300px;height:100vh;background:linear-gradient(180deg,#0c1220 0%,#0a0e1a 100%);border-right:1px solid var(--border);overflow-y:auto;z-index:100;display:flex;flex-direction:column}
+#sidebar::-webkit-scrollbar{width:4px}#sidebar::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+.sidebar-header{padding:28px 24px 20px;border-bottom:1px solid var(--border)}
+.sidebar-logo{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.sidebar-title{font-family:'DM Serif Display',serif;font-size:22px;color:var(--text);line-height:1.3}
+.sidebar-sub{font-size:12px;color:var(--text3);margin-top:6px}
+.sidebar-progress{padding:12px 24px;border-bottom:1px solid var(--border)}
+.progress-label{font-size:11px;color:var(--text3);margin-bottom:6px;letter-spacing:1px;text-transform:uppercase}
+.progress-bar{height:3px;background:var(--border);border-radius:2px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:2px;transition:width .3s;width:0%}
+.nav-section{padding:16px 24px 8px}
+.nav-section-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text3);margin-bottom:10px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;cursor:pointer;margin-bottom:2px;transition:all .2s;text-decoration:none;color:var(--text2);font-size:13.5px;position:relative}
+.nav-item:hover{background:var(--panel);color:var(--text)}
+.nav-item.active{background:var(--panel2);color:var(--accent)}
+.nav-item.active::before{content:'';position:absolute;left:0;top:10%;bottom:10%;width:3px;background:var(--accent);border-radius:0 2px 2px 0}
+.nav-num{font-family:'Space Mono',monospace;font-size:10px;color:var(--text3);min-width:20px}
+.nav-item.active .nav-num{color:var(--accent)}
+#main{margin-left:300px;flex:1;position:relative;z-index:1}
+.top-bar{position:sticky;top:0;z-index:50;background:rgba(10,14,26,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:12px 80px;display:flex;align-items:center;justify-content:space-between}
+.top-bar-title{font-family:'Space Mono',monospace;font-size:11px;color:var(--text3);letter-spacing:2px;text-transform:uppercase}
+.top-bar-section{font-size:13px;color:var(--text2)}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:80px 80px 60px;position:relative;overflow:hidden}
+.hero::after{content:'ψ';position:absolute;right:80px;top:50%;transform:translateY(-50%);font-family:'DM Serif Display',serif;font-size:320px;color:rgba(79,195,247,.04);pointer-events:none;line-height:1}
+.hero-tag{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--accent);margin-bottom:20px;display:flex;align-items:center;gap:12px}
+.hero-tag::before{content:'';width:40px;height:1px;background:var(--accent)}
+.hero-h1{font-family:'DM Serif Display',serif;font-size:clamp(52px,6vw,88px);line-height:1.05;color:var(--text);margin-bottom:24px}
+.hero-h1 em{font-style:italic;color:var(--accent)}
+.hero-desc{font-size:17px;color:var(--text2);max-width:560px;line-height:1.7;margin-bottom:48px}
+.hero-cards{display:flex;flex-wrap:wrap;gap:12px}
+.hero-card{padding:12px 20px;border:1px solid var(--border2);border-radius:8px;font-size:13px;color:var(--text2);background:var(--panel);cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:8px}
+.hero-card:hover{border-color:var(--accent);color:var(--accent);background:var(--panel2)}
+.hero-card-num{font-family:'Space Mono',monospace;font-size:10px;color:var(--text3)}
+.topic-section{padding:80px 80px 60px;border-top:1px solid var(--border);position:relative}
+.topic-section:nth-child(even){background:rgba(255,255,255,.012)}
+.section-tag{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.section-tag::before{content:'';width:30px;height:1px;background:var(--accent)}
+.section-title{font-family:'DM Serif Display',serif;font-size:clamp(34px,4vw,52px);line-height:1.1;margin-bottom:12px;color:var(--text)}
+.section-subtitle{font-size:15px;color:var(--text2);margin-bottom:50px;max-width:600px;line-height:1.6;padding-bottom:30px;border-bottom:1px solid var(--border)}
+h2.c-h2{font-family:'DM Serif Display',serif;font-size:28px;color:var(--text);margin:48px 0 16px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+h3.c-h3{font-size:16px;font-weight:600;color:var(--accent);margin:28px 0 10px;text-transform:uppercase;letter-spacing:1px;font-family:'Space Mono',monospace}
+p.c-p{font-size:15.5px;line-height:1.8;color:var(--text2);margin-bottom:16px;max-width:780px}
+p.c-p strong{color:var(--text);font-weight:600}p.c-p em{color:var(--accent);font-style:normal}
+.formula-block{background:var(--formula-bg);border:1px solid var(--formula-border);border-left:4px solid var(--accent);border-radius:var(--radius);padding:22px 28px;margin:24px 0;position:relative;overflow:hidden;max-width:780px}
+.formula-main{font-family:'Space Mono',monospace;font-size:18px;color:var(--accent2);margin-bottom:8px;letter-spacing:.5px}
+.formula-desc{font-size:12.5px;color:var(--text3);font-family:'Space Mono',monospace;line-height:1.6}
+.formula-label{position:absolute;top:10px;right:14px;font-size:10px;color:var(--text3);font-family:'Space Mono',monospace;letter-spacing:1px;text-transform:uppercase}
+.box{border-radius:var(--radius);padding:20px 24px;margin:24px 0;max-width:780px;border:1px solid;position:relative}
+.box-title{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;font-weight:700}
+.box-body{font-size:14.5px;line-height:1.75}
+.box-gold{background:rgba(255,213,79,.06);border-color:rgba(255,213,79,.3)}.box-gold .box-title{color:var(--gold)}.box-gold .box-body{color:#d4b95a}
+.box-green{background:rgba(105,240,174,.05);border-color:rgba(105,240,174,.25)}.box-green .box-title{color:var(--green)}.box-green .box-body{color:#7bc4a0}
+.box-red{background:rgba(255,82,82,.06);border-color:rgba(255,82,82,.25)}.box-red .box-title{color:var(--red)}.box-red .box-body{color:#c47777}
+.box-blue{background:rgba(79,195,247,.05);border-color:rgba(79,195,247,.2)}.box-blue .box-title{color:var(--accent)}.box-blue .box-body{color:var(--text2)}
+.box-purple{background:rgba(206,147,216,.05);border-color:rgba(206,147,216,.25)}.box-purple .box-title{color:var(--purple)}.box-purple .box-body{color:#a077a8}
+.c-list{max-width:780px;margin:12px 0 20px}
+.c-list li{display:flex;gap:14px;font-size:15px;line-height:1.75;color:var(--text2);padding:6px 0;border-bottom:1px solid rgba(255,255,255,.04);list-style:none}
+.c-list li:last-child{border-bottom:none}
+.c-list li::before{content:'→';color:var(--accent);font-family:'Space Mono',monospace;font-size:13px;margin-top:2px;flex-shrink:0}
+.c-list li strong{color:var(--text);font-weight:600}
+.c-table-wrap{overflow-x:auto;margin:20px 0;max-width:780px}
+.c-table{width:100%;border-collapse:collapse;font-size:14px}
+.c-table th{background:var(--panel2);color:var(--accent);font-family:'Space Mono',monospace;font-size:11px;letter-spacing:1px;text-transform:uppercase;padding:12px 16px;text-align:left;border-bottom:1px solid var(--border2)}
+.c-table td{padding:11px 16px;color:var(--text2);border-bottom:1px solid var(--border);vertical-align:top}
+.c-table td:first-child{font-family:'Space Mono',monospace;color:var(--text);font-size:13px}
+.exp-box{background:linear-gradient(135deg,rgba(105,240,174,.05),rgba(0,229,255,.03));border:1px solid rgba(105,240,174,.2);border-radius:var(--radius);padding:0;margin:28px 0;max-width:780px;overflow:hidden}
+.exp-header{background:rgba(105,240,174,.1);padding:14px 24px;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(105,240,174,.15)}
+.exp-icon{font-size:20px}
+.exp-title{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--green)}
+.exp-body{padding:20px 24px;font-size:14.5px;color:var(--text2);line-height:1.8}
+.exp-body strong{color:var(--text)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:20px 0;max-width:780px}
+.col-card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
+.col-card h4{font-size:14px;font-weight:600;color:var(--text);margin-bottom:8px}
+.col-card p{font-size:13.5px;color:var(--text2);line-height:1.7}
+.energy-diagram{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:30px 40px;margin:24px 0;max-width:500px;font-family:'Space Mono',monospace}
+.energy-level{display:flex;align-items:center;gap:16px;margin-bottom:4px}
+.level-line{flex:1;height:2px;border-top:2px solid var(--accent)}
+.level-label{font-size:12px;color:var(--text2);min-width:90px}
+.level-energy{font-size:12px;color:var(--gold);min-width:80px;text-align:right}
+.level-gap{height:24px;display:flex;align-items:center;gap:16px}
+.level-gap-arrow{flex:1;display:flex;align-items:center;justify-content:center;color:var(--text3);font-size:11px}
+.highlight-quote{border-left:3px solid var(--accent);padding:16px 24px;margin:24px 0;max-width:780px;background:rgba(79,195,247,.04);border-radius:0 8px 8px 0;font-size:16px;color:var(--text);font-family:'DM Serif Display',serif;font-style:italic;line-height:1.6}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin:20px 0;max-width:780px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--border)}
+.compare-cell{padding:16px 20px;background:var(--panel)}
+.compare-cell.header{background:var(--panel2)}
+.compare-cell h4{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px}
+.compare-cell.klassisch h4{color:var(--orange)}.compare-cell.quantum h4{color:var(--accent)}
+.compare-cell p{font-size:13.5px;color:var(--text2);line-height:1.6}
+.steps{max-width:780px;margin:20px 0}
+.step{display:flex;gap:20px;padding:16px 0;border-bottom:1px solid var(--border)}
+.step:last-child{border-bottom:none}
+.step-num{width:32px;height:32px;flex-shrink:0;background:var(--panel2);border:1px solid var(--border2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-size:12px;color:var(--accent)}
+.step-title{font-size:15px;font-weight:600;color:var(--text);margin-bottom:6px}
+.step-desc{font-size:14px;color:var(--text2);line-height:1.7}
+.formula-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;margin:20px 0}
+.formula-card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:16px 20px;border-top:3px solid var(--accent)}
+.formula-card-title{font-size:11px;color:var(--text3);letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;font-family:'Space Mono',monospace}
+.formula-card-eq{font-family:'Space Mono',monospace;font-size:15px;color:var(--accent2);margin-bottom:6px}
+.formula-card-desc{font-size:12px;color:var(--text3);line-height:1.6}
+.const-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:16px 0}
+.const-card{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:14px 18px;display:flex;flex-direction:column;gap:4px}
+.const-symbol{font-family:'Space Mono',monospace;font-size:18px;color:var(--accent)}
+.const-value{font-family:'Space Mono',monospace;font-size:12px;color:var(--gold)}
+.const-name{font-size:12px;color:var(--text3)}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+@media(max-width:900px){#sidebar{display:none}#main{margin-left:0}.hero,.topic-section{padding:50px 24px}.top-bar{padding:12px 24px}.two-col,.compare-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 
-<!-- SIDEBAR -->
 <nav id="sidebar">
   <div class="sidebar-header">
     <div class="sidebar-logo">Abitur · Physik</div>
     <div class="sidebar-title">Quantenphysik &amp; Atomphysik</div>
-    <div class="sidebar-sub">10 Themen · Alle Formeln · Alle Experimente</div>
+    <div class="sidebar-sub">12 Themen · Alle Formeln · Alle Experimente</div>
   </div>
   <div class="sidebar-progress">
     <div class="progress-label">Lernfortschritt</div>
@@ -560,14 +143,13 @@ p.c-p em { color: var(--accent); font-style: normal; }
     <a class="nav-item" href="#s8"><span class="nav-num">08</span> Röntgenspektrum</a>
     <a class="nav-item" href="#s9"><span class="nav-num">09</span> Präparation</a>
     <a class="nav-item" href="#s10"><span class="nav-num">10</span> Teilchen in E- &amp; B-Feldern</a>
+    <a class="nav-item" href="#s11"><span class="nav-num">11</span> Tunneleffekt</a>
+    <a class="nav-item" href="#s12"><span class="nav-num">12</span> Potentialtopf</a>
     <a class="nav-item" href="#formeln"><span class="nav-num">★</span> Formelsammlung</a>
   </div>
 </nav>
 
-<!-- MAIN -->
 <div id="main">
-
-<!-- TOP BAR -->
 <div class="top-bar">
   <span class="top-bar-title">Physik · Abitur · Quantenphysik</span>
   <span class="top-bar-section" id="currentSection">Übersicht</span>
@@ -575,46 +157,27 @@ p.c-p em { color: var(--accent); font-style: normal; }
 
 <!-- HERO -->
 <section id="hero" class="hero">
-  <div class="hero-tag">Klausurvorbereitung 2025</div>
+  <div class="hero-tag">Klausurvorbereitung — 12 Themen</div>
   <h1 class="hero-h1">Quanten&shy;physik<br><em>verstehen.</em></h1>
-  <p class="hero-desc">Alle 10 Themen. Jede Formel erklärt. Kein Wissen vorausgesetzt. Alles was du brauchst, um die vollen 15 Notenpunkte zu schreiben.</p>
+  <p class="hero-desc">Alle 12 Themen. Jede Formel erklärt. Kein Wissen vorausgesetzt. Alles was du brauchst, um die vollen 15 Notenpunkte zu schreiben.</p>
   <div class="hero-cards">
-    <div class="hero-card" onclick="document.getElementById('s1').scrollIntoView({behavior:'smooth'})">
-      <span class="hero-card-num">01</span> Photoeffekt
-    </div>
-    <div class="hero-card" onclick="document.getElementById('s2').scrollIntoView({behavior:'smooth'})">
-      <span class="hero-card-num">02</span> Welle-Teilchen
-    </div>
-    <div class="hero-card" onclick="document.getElementById('s3').scrollIntoView({behavior:'smooth'})">
-      <span class="hero-card-num">03</span> Wellenfunktion
-    </div>
-    <div class="hero-card" onclick="document.getElementById('s4').scrollIntoView({behavior:'smooth'})">
-      <span class="hero-card-num">04</span> Wellenpakete
-    </div>
-    <div class="hero-card" onclick="document.getElementById('s5').scrollIntoView({behavior:'smooth'})">
-      <span class="hero-card-num">05</span> Energieniveaus
-    </div>
-    <div class="hero-card" onclick="document.getElementById('s6').scrollIntoView({behavior:'smooth'})">
-      <span class="hero-card-num">06</span> Franck-Hertz
-    </div>
-    <div class="hero-card" onclick="document.getElementById('s7').scrollIntoView({behavior:'smooth'})">
-      <span class="hero-card-num">07</span> Absorption
-    </div>
-    <div class="hero-card" onclick="document.getElementById('s8').scrollIntoView({behavior:'smooth'})">
-      <span class="hero-card-num">08</span> Röntgenspektrum
-    </div>
-    <div class="hero-card" onclick="document.getElementById('s9').scrollIntoView({behavior:'smooth'})">
-      <span class="hero-card-num">09</span> Präparation
-    </div>
-    <div class="hero-card" onclick="document.getElementById('s10').scrollIntoView({behavior:'smooth'})">
-      <span class="hero-card-num">10</span> E- &amp; B-Felder
-    </div>
+    <div class="hero-card" onclick="document.getElementById('s1').scrollIntoView({behavior:'smooth'})"><span class="hero-card-num">01</span> Photoeffekt</div>
+    <div class="hero-card" onclick="document.getElementById('s2').scrollIntoView({behavior:'smooth'})"><span class="hero-card-num">02</span> Welle-Teilchen</div>
+    <div class="hero-card" onclick="document.getElementById('s3').scrollIntoView({behavior:'smooth'})"><span class="hero-card-num">03</span> Wellenfunktion</div>
+    <div class="hero-card" onclick="document.getElementById('s4').scrollIntoView({behavior:'smooth'})"><span class="hero-card-num">04</span> Wellenpakete</div>
+    <div class="hero-card" onclick="document.getElementById('s5').scrollIntoView({behavior:'smooth'})"><span class="hero-card-num">05</span> Energieniveaus</div>
+    <div class="hero-card" onclick="document.getElementById('s6').scrollIntoView({behavior:'smooth'})"><span class="hero-card-num">06</span> Franck-Hertz</div>
+    <div class="hero-card" onclick="document.getElementById('s7').scrollIntoView({behavior:'smooth'})"><span class="hero-card-num">07</span> Absorption</div>
+    <div class="hero-card" onclick="document.getElementById('s8').scrollIntoView({behavior:'smooth'})"><span class="hero-card-num">08</span> Röntgenspektrum</div>
+    <div class="hero-card" onclick="document.getElementById('s9').scrollIntoView({behavior:'smooth'})"><span class="hero-card-num">09</span> Präparation</div>
+    <div class="hero-card" onclick="document.getElementById('s10').scrollIntoView({behavior:'smooth'})"><span class="hero-card-num">10</span> E- &amp; B-Felder</div>
+    <div class="hero-card" onclick="document.getElementById('s11').scrollIntoView({behavior:'smooth'})"><span class="hero-card-num">11</span> Tunneleffekt</div>
+    <div class="hero-card" onclick="document.getElementById('s12').scrollIntoView({behavior:'smooth'})"><span class="hero-card-num">12</span> Potentialtopf</div>
   </div>
 </section>
 
-<!-- ════════════════════════════════════════════════ -->
-<!-- 1. PHOTOEFFEKT -->
-<!-- ════════════════════════════════════════════════ -->
+
+<!-- ===== 1. PHOTOEFFEKT ===== -->
 <section id="s1" class="topic-section">
   <div class="section-tag">Thema 01</div>
   <h1 class="section-title">Der Photoeffekt</h1>
@@ -622,1272 +185,486 @@ p.c-p em { color: var(--accent); font-style: normal; }
 
   <h2 class="c-h2">Was ist der Photoeffekt?</h2>
   <p class="c-p">Wenn Licht auf eine Metalloberfläche trifft, können Elektronen aus dem Metall herausgeschlagen werden. Das klingt simpel — war aber um 1900 eines der größten ungelösten Rätsel der Physik, weil die damals gültige <strong>Wellentheorie des Lichts</strong> die Beobachtungen nicht erklären konnte.</p>
-  <p class="c-p">Stell dir vor: Du nimmst eine Metallplatte aus Zink und bestrahlt sie mit UV-Licht. Elektronen verlassen die Oberfläche — messbar als elektrischer Strom. Das ist der Photoeffekt (auch: lichtelektrischer Effekt).</p>
 
-  <div class="highlight-quote">„Das Licht besteht aus einzelnen Energiepaketen — Photonen. Jedes Photon kann genau ein Elektron herausschlagen, wenn seine Energie groß genug ist."<br><span style="font-size:13px; color: var(--text3); font-family: 'DM Sans', sans-serif; font-style:normal;">— Albert Einstein, 1905</span></div>
+  <div class="highlight-quote">„Das Licht besteht aus einzelnen Energiepaketen — Photonen. Jedes Photon kann genau ein Elektron herausschlagen, wenn seine Energie groß genug ist." — Einstein, 1905</div>
 
   <h2 class="c-h2">Die 4 mysteriösen Beobachtungen</h2>
-  <p class="c-p">Folgende Experimente verwirrten die Physiker der Jahrhundertwende — und konnten mit dem Wellenbild <strong>nicht erklärt</strong> werden:</p>
-
   <div class="compare-grid">
-    <div class="compare-cell header klassisch"><h4>Klassische Erwartung (Wellenbild)</h4><p>Egal welche Frequenz — wenn das Licht hell genug ist, sollten irgendwann Elektronen austreten.</p></div>
-    <div class="compare-cell header quantum"><h4>Tatsächliche Beobachtung (Realität)</h4><p>Unterhalb einer bestimmten Frequenz: KEINE Elektronen, egal wie hell das Licht!</p></div>
-    <div class="compare-cell klassisch"><h4>Zeitverzögerung erwartet</h4><p>Schwaches Licht sollte Energie ansammeln müssen. Elektronen sollten also erst nach einer Weile austreten.</p></div>
-    <div class="compare-cell quantum"><h4>Sofortige Emission</h4><p>Elektronen treten sofort aus — ohne Zeitverzögerung. Selbst bei sehr schwachem Licht (oberhalb f_g).</p></div>
-    <div class="compare-cell klassisch"><h4>Mehr Intensität → schnellere Elektronen</h4><p>Intensiveres Licht sollte mehr Energie übertragen → Elektronen sollten schneller werden.</p></div>
+    <div class="compare-cell klassisch"><h4>Klassische Erwartung (Wellenbild)</h4><p>Egal welche Frequenz — wenn das Licht hell genug ist, sollten Elektronen austreten.</p></div>
+    <div class="compare-cell quantum"><h4>Tatsächliche Beobachtung</h4><p>Unterhalb einer Grenzfrequenz f_g: KEINE Elektronen, egal wie hell das Licht!</p></div>
+    <div class="compare-cell klassisch"><h4>Zeitverzögerung erwartet</h4><p>Schwaches Licht müsste Energie ansammeln — Elektronen erst nach einer Weile.</p></div>
+    <div class="compare-cell quantum"><h4>Sofortige Emission</h4><p>Elektronen treten sofort aus, auch bei sehr schwachem Licht (wenn f &gt; f_g).</p></div>
+    <div class="compare-cell klassisch"><h4>Mehr Intensität → schnellere Elektronen</h4><p>Helleres Licht sollte energiereichere Elektronen erzeugen.</p></div>
     <div class="compare-cell quantum"><h4>Intensität ≠ Elektronenenergie</h4><p>Mehr Intensität → mehr Elektronen, ABER keine schnelleren. Nur höhere Frequenz macht Elektronen schneller.</p></div>
   </div>
 
   <h2 class="c-h2">Einsteins Erklärung — Das Photon</h2>
-  <p class="c-p">Einstein (1905) löste das Rätsel durch die Idee, Licht bestehe aus diskreten Energiepaketen — den <em>Photonen</em>. Ein Photon ist keine Welle, die sich über den Raum verteilt, sondern ein lokalisiertes Energiepaket.</p>
+  <p class="c-p">Einstein postulierte: Licht besteht aus diskreten Energiepaketen, den <em>Photonen</em>. Jedes Photon trifft als Ganzes auf genau ein Elektron. Die Energie eines Photons hängt nur von der Frequenz ab:</p>
+  <div class="formula-block"><div class="formula-label">Photonenenergie</div><div class="formula-main">E = h · f = h · c / λ</div><div class="formula-desc">h = 6,626×10⁻³⁴ J·s  |  f: Frequenz [Hz]  |  c = 3×10⁸ m/s  |  λ: Wellenlänge [m]</div></div>
 
-  <div class="formula-block">
-    <div class="formula-label">Photonenenergie</div>
-    <div class="formula-main">E<sub>Photon</sub> = h · f = h · c / λ</div>
-    <div class="formula-desc">h = 6,626 × 10⁻³⁴ J·s (Plancksches Wirkungsquantum)  |  f: Frequenz [Hz]<br>c = 3 × 10⁸ m/s (Lichtgeschwindigkeit)  |  λ: Wellenlänge [m]</div>
-  </div>
-
-  <p class="c-p">Ein einzelnes Photon trifft auf ein einzelnes Elektron im Metall. Entweder ist die Energie des Photons groß genug, um das Elektron herauszulösen — oder nicht. Es gibt kein „Ein bisschen rausgelöst".</p>
-
-  <h2 class="c-h2">Die Austrittsarbeit W<sub>A</sub></h2>
-  <p class="c-p">Um ein Elektron aus dem Metall zu lösen, muss man es aus dem sogenannten Potentialtopf des Metallgitters herausheben. Die dafür notwendige Mindestenergie heißt <strong>Austrittsarbeit W<sub>A</sub></strong> (auch: Ablösearbeit). Sie ist materialspezifisch.</p>
-
-  <div class="c-table-wrap">
-    <table class="c-table">
-      <tr><th>Metall</th><th>Austrittsarbeit W<sub>A</sub></th><th>Grenzfrequenz f<sub>g</sub></th><th>Grenzwellenlänge λ<sub>g</sub></th></tr>
-      <tr><td>Caesium (Cs)</td><td>2,1 eV</td><td>5,1 × 10¹⁴ Hz</td><td>590 nm (sichtbar!)</td></tr>
-      <tr><td>Natrium (Na)</td><td>2,3 eV</td><td>5,6 × 10¹⁴ Hz</td><td>537 nm (grün)</td></tr>
-      <tr><td>Kalium (K)</td><td>2,3 eV</td><td>5,5 × 10¹⁴ Hz</td><td>545 nm</td></tr>
-      <tr><td>Zink (Zn)</td><td>4,3 eV</td><td>1,0 × 10¹⁵ Hz</td><td>289 nm (UV!)</td></tr>
-      <tr><td>Wolfram (W)</td><td>4,5 eV</td><td>1,1 × 10¹⁵ Hz</td><td>276 nm (UV)</td></tr>
-      <tr><td>Platin (Pt)</td><td>5,6 eV</td><td>1,4 × 10¹⁵ Hz</td><td>222 nm (tief UV)</td></tr>
-    </table>
-  </div>
+  <h2 class="c-h2">Austrittsarbeit W_A und Grenzfrequenz</h2>
+  <p class="c-p">Um ein Elektron aus dem Metallgitter zu lösen, braucht man eine Mindestenergie — die <strong>Austrittsarbeit W_A</strong>. Die Grenzfrequenz f_g ist genau die Frequenz, bei der das Photon gerade genug Energie hat:</p>
+  <div class="formula-block"><div class="formula-label">Grenzfrequenz</div><div class="formula-main">h · f_g = W_A   →   f_g = W_A / h</div><div class="formula-desc">Für f &lt; f_g: kein Photoeffekt — egal wie intensiv das Licht ist!</div></div>
 
   <h2 class="c-h2">Die Einsteinsche Photogleichung</h2>
-  <p class="c-p">Die gesamte Energiebilanz beim Photoeffekt lautet: Das Photon bringt Energie <em>h·f</em> mit. Ein Teil davon (W<sub>A</sub>) wird benötigt, um das Elektron aus dem Metall zu lösen. Der Rest wird zu kinetischer Energie des Elektrons:</p>
-
-  <div class="formula-block">
-    <div class="formula-label">Einsteinsche Photogleichung</div>
-    <div class="formula-main">E<sub>kin</sub>(max) = h · f − W<sub>A</sub></div>
-    <div class="formula-desc">Nur gültig für f > f_g  |  E_kin: maximale kinetische Energie des Elektrons [J oder eV]<br>W_A: Austrittsarbeit des Metalls [J oder eV]</div>
-  </div>
-
-  <div class="formula-block">
-    <div class="formula-label">Grenzfrequenz</div>
-    <div class="formula-main">f<sub>g</sub> = W<sub>A</sub> / h</div>
-    <div class="formula-desc">Bei f = f_g: E_kin = 0 → Elektron wird gerade so herausgelöst, aber ohne kinetische Energie<br>Bei f < f_g: kein Photoeffekt möglich, egal wie intensiv das Licht ist</div>
-  </div>
+  <div class="formula-block"><div class="formula-label">Einsteinsche Photogleichung</div><div class="formula-main">E_kin(max) = h · f − W_A</div><div class="formula-desc">Der Energieüberschuss des Photons über W_A wird zur kinetischen Energie des Elektrons<br>Gültig für f &gt; f_g  |  E_kin in Joule oder eV (1 eV = 1,602×10⁻¹⁹ J)</div></div>
 
   <h2 class="c-h2">Die Gegenfeldmethode (Stoppspannung)</h2>
-  <p class="c-p">Wie misst man die kinetische Energie der Elektronen? Man legt zwischen der bestrahlten Metalloberfläche und einer Anode eine bremsende Spannung U an (die <strong>Gegenspannung</strong>). Erhöht man sie, bis gerade kein Strom mehr fließt, hat man die Stoppspannung U<sub>0</sub> gefunden.</p>
+  <p class="c-p">Man misst die kinetische Energie der Elektronen, indem man eine bremsende Gegenspannung U₀ anlegt, bis kein Strom mehr fließt. An diesem Punkt gilt:</p>
+  <div class="formula-block"><div class="formula-label">Stoppspannung</div><div class="formula-main">e · U₀ = h · f − W_A</div><div class="formula-desc">e = 1,602×10⁻¹⁹ C  |  U₀: Stoppspannung [V]<br>Trägt man U₀ gegen f auf → Gerade mit Steigung h/e → Messmethode für h!</div></div>
 
-  <div class="steps">
-    <div class="step">
-      <div class="step-num">1</div>
-      <div class="step-content">
-        <div class="step-title">Photon löst Elektron aus</div>
-        <div class="step-desc">Das Photon mit Energie h·f trifft auf das Metall. Wenn h·f ≥ W_A, wird das Elektron herausgelöst und erhält kinetische Energie E_kin = h·f − W_A.</div>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-num">2</div>
-      <div class="step-content">
-        <div class="step-title">Elektrisches Bremsfeld verzögert das Elektron</div>
-        <div class="step-desc">Die angelegte Gegenspannung U erzeugt ein elektrisches Feld, das das Elektron abbremst. Das Elektron verliert dabei kinetische Energie: ΔE = e·U.</div>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-num">3</div>
-      <div class="step-content">
-        <div class="step-title">Stoppspannung U₀</div>
-        <div class="step-desc">Bei U = U₀ hat das Elektron genau keine kinetische Energie mehr — es kommt gerade noch zum Stillstand bevor es die Anode erreicht. Es fließt kein Strom mehr.</div>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-num">4</div>
-      <div class="step-content">
-        <div class="step-title">Gleichgewichtsbedingung</div>
-        <div class="step-desc">e · U₀ = E_kin(max) = h·f − W_A → Die Stoppspannung gibt direkt die maximale kinetische Energie an!</div>
-      </div>
-    </div>
-  </div>
+  <div class="c-table-wrap"><table class="c-table">
+    <tr><th>Metall</th><th>W_A</th><th>Grenzfrequenz f_g</th><th>Grenzwellenlänge</th></tr>
+    <tr><td>Caesium (Cs)</td><td>2,1 eV</td><td>5,1×10¹⁴ Hz</td><td>590 nm (sichtbar!)</td></tr>
+    <tr><td>Natrium (Na)</td><td>2,3 eV</td><td>5,6×10¹⁴ Hz</td><td>537 nm</td></tr>
+    <tr><td>Zink (Zn)</td><td>4,3 eV</td><td>1,0×10¹⁵ Hz</td><td>289 nm (UV)</td></tr>
+    <tr><td>Platin (Pt)</td><td>5,6 eV</td><td>1,4×10¹⁵ Hz</td><td>222 nm (tief UV)</td></tr>
+  </table></div>
 
-  <div class="formula-block">
-    <div class="formula-label">Stoppspannung / Gegenfeldmethode</div>
-    <div class="formula-main">e · U<sub>0</sub> = h · f − W<sub>A</sub></div>
-    <div class="formula-desc">e = 1,602 × 10⁻¹⁹ C  |  U₀: Stoppspannung [V]<br>Umgestellt: U₀ = (h/e) · f − W_A/e  →  lineare Funktion von f!</div>
-  </div>
-
-  <div class="box box-gold">
-    <div class="box-title">⭐ Wichtiger Zusammenhang: h/e aus der Grafik ablesen</div>
-    <div class="box-body">Trägt man U₀ gegen die Frequenz f auf, erhält man eine Gerade. Die Steigung dieser Geraden ist h/e. Der x-Achsenabschnitt ist die Grenzfrequenz f_g. Der y-Achsenabschnitt ist −W_A/e. Das ist die experimentelle Methode zur Bestimmung von Planck'schem Wirkungsquantum h!</div>
-  </div>
-
-  <h2 class="c-h2">Einheit Elektronenvolt (eV)</h2>
-  <p class="c-p">Energien im Atombereich sind in Joule sehr klein und unhandlich. Daher verwendet man das <strong>Elektronenvolt</strong>:</p>
-  <div class="formula-block">
-    <div class="formula-label">Einheitenumrechnung</div>
-    <div class="formula-main">1 eV = 1,602 × 10⁻¹⁹ J</div>
-    <div class="formula-desc">Definition: Energie, die ein Elektron gewinnt, wenn es durch eine Spannung von 1 Volt beschleunigt wird.<br>Umrechnung: E[eV] = E[J] / (1,602×10⁻¹⁹)  |  E[J] = E[eV] × 1,602×10⁻¹⁹</div>
-  </div>
-
-  <div class="box box-red">
-    <div class="box-title">🎯 Klausur — Das musst du können</div>
-    <div class="box-body">
-      1. Einsteinsche Photogleichung anwenden: E_kin = h·f − W_A<br>
-      2. Grenzfrequenz berechnen: f_g = W_A / h<br>
-      3. Stoppspannung berechnen: e·U₀ = h·f − W_A<br>
-      4. Erklären, WARUM das Wellenbild scheitert (4 Beobachtungen!)<br>
-      5. Einheiten umrechnen zwischen J und eV<br>
-      6. Aus einem U₀-f-Diagramm h/e als Steigung ablesen
-    </div>
-  </div>
+  <div class="box box-red"><div class="box-title">🎯 Klausur</div><div class="box-body">1. E_kin = h·f − W_A anwenden<br>2. Grenzfrequenz: f_g = W_A/h<br>3. Stoppspannung: e·U₀ = h·f − W_A<br>4. Erklären, warum das Wellenbild scheitert (4 Beobachtungen!)<br>5. Einheiten: 1 eV = 1,602×10⁻¹⁹ J</div></div>
 </section>
 
-<!-- ════════════════════════════════════════════════ -->
-<!-- 2. WELLE-TEILCHEN-DUALISMUS -->
-<!-- ════════════════════════════════════════════════ -->
+<!-- ===== 2. WELLE-TEILCHEN-DUALISMUS ===== -->
 <section id="s2" class="topic-section">
   <div class="section-tag">Thema 02</div>
-  <h1 class="section-title">Welle-Teilchen-<br>Dualismus</h1>
+  <h1 class="section-title">Welle-Teilchen-Dualismus</h1>
   <p class="section-subtitle">Licht und Elektronen verhalten sich gleichzeitig wie Wellen und wie Teilchen — je nachdem, was man misst.</p>
 
-  <h2 class="c-h2">Das grundlegende Konzept</h2>
-  <p class="c-p">Eine der tiefgründigsten und fremdesten Erkenntnisse der Physik: <strong>Alle Quantenobjekte</strong> (Photonen, Elektronen, Protonen — ja sogar größere Atome) zeigen sowohl Welleneigenschaften als auch Teilcheneigenschaften. Nicht abwechselnd, sondern beides gleichzeitig — je nach Experiment sieht man eine andere Seite.</p>
-
-  <p class="c-p">Das ist nicht ein Mangel unserer Messung oder unseres Wissens. Es ist eine fundamentale Eigenschaft der Natur.</p>
-
-  <div class="two-col">
-    <div class="col-card">
-      <h4 style="color:var(--orange)">Teilcheneigenschaften</h4>
-      <p>Punktförmiges Auftreffen auf Detektoren. Übertragung von Impuls (Compton-Effekt). Ganzzahlige Stückelung der Energie (Photonen). Einzelne Klicks im Geigerzähler.</p>
-    </div>
-    <div class="col-card">
-      <h4 style="color:var(--accent)">Welleneigenschaften</h4>
-      <p>Interferenz (konstruktive & destruktive Überlagerung). Beugung an Spalten und Gittern. Kontinuierliche räumliche Ausbreitung. Kohärenz und Phasenbeziehungen.</p>
-    </div>
-  </div>
-
   <h2 class="c-h2">Das Doppelspaltexperiment</h2>
-  <p class="c-p">Das Doppelspaltexperiment ist das <em>berühmteste Experiment der Physik</em> — es demonstriert den Welle-Teilchen-Dualismus direkt und wurde von Richard Feynman als „das einzige Mysterium der Quantenmechanik" bezeichnet.</p>
+  <p class="c-p">Das berühmteste Experiment der Physik zeigt den Dualismus direkt. Eine Quelle sendet Teilchen auf eine Blende mit zwei engen Spalten. Dahinter ein Detektor.</p>
+  <div class="exp-box">
+    <div class="exp-header"><span class="exp-icon">🔬</span><span class="exp-title">Youngsches Doppelspaltexperiment</span></div>
+    <div class="exp-body">
+      <strong>Mit Licht:</strong> Auf dem Schirm entstehen Interferenzstreifen (hell/dunkel). Nur Wellen können interferieren. ✓ Wellencharakter.<br><br>
+      <strong>Mit Elektronen (Jönsson 1961):</strong> Exakt dasselbe Interferenzmuster — auch wenn Elektronen einzeln geschickt werden! Jedes Elektron trifft punktförmig auf (Teilchen), nach vielen Elektronen entsteht das Muster (Welle).<br><br>
+      <strong>Wenn man den Weg misst:</strong> Man detektiert, durch welchen Spalt das Elektron geht → das Interferenzmuster verschwindet sofort! Die Messung zerstört die Superposition.
+    </div>
+  </div>
+
+  <h2 class="c-h2">Formeln: Doppelspalt</h2>
+  <div class="formula-block"><div class="formula-label">Maxima (konstruktive Interferenz)</div><div class="formula-main">d · sin(θ) = n · λ &nbsp;&nbsp; (n = 0, ±1, ±2, ...)</div><div class="formula-desc">d: Spaltabstand  |  θ: Ablenkwinkel  |  n: Ordnung  |  λ: Wellenlänge</div></div>
+  <div class="formula-block"><div class="formula-label">Minima (destruktive Interferenz)</div><div class="formula-main">d · sin(θ) = (n + ½) · λ</div></div>
+  <div class="formula-block"><div class="formula-label">Streifenabstand (L ≫ d)</div><div class="formula-main">Δy = λ · L / d</div><div class="formula-desc">L: Abstand Spalt→Schirm  |  sin(θ) ≈ tan(θ) = y/L für kleine Winkel</div></div>
+
+  <h2 class="c-h2">De-Broglie-Hypothese</h2>
+  <p class="c-p">Louis de Broglie (1924): Wenn Licht Teilcheneigenschaften hat, sollten Materieteilchen Welleneigenschaften haben. Die Materiewellenlänge:</p>
+  <div class="formula-block"><div class="formula-label">De-Broglie-Wellenlänge</div><div class="formula-main">λ = h / p = h / (m · v)</div><div class="formula-desc">Für Elektronen nach Beschleunigung mit Spannung U (aus e·U = ½mv²):<br>λ = h / √(2 · m_e · e · U)</div></div>
 
   <div class="exp-box">
-    <div class="exp-header">
-      <span class="exp-icon">🔬</span>
-      <span class="exp-title">Youngsches Doppelspaltexperiment</span>
-    </div>
-    <div class="exp-body">
-      <strong>Versuchsaufbau:</strong> Eine Lichtquelle (oder Elektronenquelle) sendet Teilchen auf eine Blende mit zwei engen, parallelen Spalten (Breite ≪ λ, Abstand d). Dahinter befindet sich ein Schirm oder Detektor.<br><br>
-      <strong>Beobachtung mit Licht:</strong> Auf dem Schirm entstehen abwechselnd helle und dunkle Streifen — ein <em>Interferenzmuster</em>. Nur Wellen können interferieren: Wo zwei Wellenberge zusammentreffen → hell (konstruktive Interferenz). Wo Berg und Tal sich treffen → dunkel (destruktive Interferenz).<br><br>
-      <strong>Beobachtung mit Elektronen (Jönsson, 1961):</strong> Exakt dasselbe Interferenzmuster! Auch wenn Elektronen einzeln durch den Doppelspalt geschickt werden — sie treffen zwar punktförmig auf (Teilchen!), aber nach vielen Elektronen entsteht das Interferenzmuster (Welle!).<br><br>
-      <strong>Das Geheimnis:</strong> Jedes einzelne Elektron „weiß" irgendwie von beiden Spalten und interferiert mit sich selbst. Sobald man misst, durch welchen Spalt es geht, verschwindet das Interferenzmuster sofort!
-    </div>
+    <div class="exp-header"><span class="exp-icon">💎</span><span class="exp-title">Davisson-Germer-Experiment (1927)</span></div>
+    <div class="exp-body">Elektronen auf Nickelkristall → Beugungsringe entstehen. Die Atomabstände (~0,1 nm) sind auf der Größenordnung der de-Broglie-Wellenlänge der Elektronen. Die gemessenen Wellenlängen stimmen exakt mit λ = h/(mv) überein. Direkter Beweis des Wellencharakters von Elektronen.</div>
   </div>
 
-  <h2 class="c-h2">Berechnung von Maxima und Minima</h2>
-  <p class="c-p">Für den Doppelspalt mit Spaltabstand d gilt für die Winkel θ der Intensitätsmaxima:</p>
-
-  <div class="formula-block">
-    <div class="formula-label">Konstruktive Interferenz (Maxima)</div>
-    <div class="formula-main">d · sin(θ) = n · λ &nbsp;&nbsp;&nbsp; (n = 0, ±1, ±2, ...)</div>
-    <div class="formula-desc">d: Spaltabstand  |  θ: Ablenkwinkel  |  n: Ordnung des Maximums  |  λ: Wellenlänge<br>n=0: Hauptmaximum (gerade aus)  |  n=±1: erstes Nebenmaximum  |  usw.</div>
-  </div>
-
-  <div class="formula-block">
-    <div class="formula-label">Destruktive Interferenz (Minima)</div>
-    <div class="formula-main">d · sin(θ) = (n + ½) · λ &nbsp;&nbsp;&nbsp; (n = 0, ±1, ±2, ...)</div>
-    <div class="formula-desc">Zwischen jeweils zwei Maxima liegt ein Minimum (dunkler Streifen)</div>
-  </div>
-
-  <div class="formula-block">
-    <div class="formula-label">Streifenabstand (kleine Winkel: L ≫ d)</div>
-    <div class="formula-main">Δy = λ · L / d</div>
-    <div class="formula-desc">Δy: Abstand zwischen benachbarten Maxima auf dem Schirm<br>L: Abstand Spalt→Schirm  |  Gültig für sin(θ) ≈ tan(θ) ≈ θ (nur für θ ≪ 1)</div>
-  </div>
-
-  <h2 class="c-h2">De-Broglie-Wellenlänge — Wellen für alle Materie</h2>
-  <p class="c-p">Louis de Broglie stellte 1924 die revolutionäre Hypothese auf: Wenn Licht (Welle) Teilcheneigenschaften hat — dann sollten auch Materieteilchen Welleneigenschaften haben. Er leitete eine Formel für die sogenannte <em>Materiewelle</em> (De-Broglie-Welle) her:</p>
-
-  <div class="formula-block">
-    <div class="formula-label">De-Broglie-Wellenlänge</div>
-    <div class="formula-main">λ = h / p = h / (m · v)</div>
-    <div class="formula-desc">λ: De-Broglie-Wellenlänge [m]  |  h = 6,626×10⁻³⁴ J·s<br>p = m·v: Impuls des Teilchens  |  m: Masse [kg]  |  v: Geschwindigkeit [m/s]</div>
-  </div>
-
-  <p class="c-p">Für ein Elektron, das durch Spannung U beschleunigt wurde (mit E_kin = e·U = ½mv²), ergibt sich:</p>
-
-  <div class="formula-block">
-    <div class="formula-label">De-Broglie-λ nach Beschleunigung</div>
-    <div class="formula-main">λ = h / √(2 · m<sub>e</sub> · e · U)</div>
-    <div class="formula-desc">m_e = 9,109×10⁻³¹ kg  |  e = 1,602×10⁻¹⁹ C  |  U: Beschleunigungsspannung</div>
-  </div>
-
-  <div class="box box-blue">
-    <div class="box-title">📐 Rechenbeispiel</div>
-    <div class="box-body">Elektron bei U = 150 V:<br>λ = h/√(2·m_e·e·U) = 6,626×10⁻³⁴ / √(2 × 9,11×10⁻³¹ × 1,6×10⁻¹⁹ × 150)<br>λ ≈ 6,626×10⁻³⁴ / √(4,37×10⁻⁴⁸) ≈ 6,626×10⁻³⁴ / 6,61×10⁻²⁴ ≈ 1,0 × 10⁻¹⁰ m = 0,1 nm<br><br>Das ist auf der Größenordnung von Atomabständen in Kristallen → Beugung möglich!</div>
-  </div>
-
-  <h2 class="c-h2">Nachweis: Elektronenbeugung an Kristallen</h2>
-  <div class="exp-box">
-    <div class="exp-header">
-      <span class="exp-icon">💎</span>
-      <span class="exp-title">Davisson-Germer-Experiment (1927)</span>
-    </div>
-    <div class="exp-body">
-      <strong>Beobachtung:</strong> Clinton Davisson und Lester Germer schossen Elektronen auf einen Nickelkristall. Das regelmäßige Kristallgitter (Atomabstände ~0,1 nm) wirkt wie ein dreidimensionales Beugungsgitter für die Elektronen.<br><br>
-      <strong>Ergebnis:</strong> Es entstanden Beugungsringe — ein klares Interferenzmuster! Die Elektronen zeigen eindeutig Wellencharakter. Die gemessenen Wellenlängen stimmten exakt mit den nach de Broglie berechneten Werten überein.<br><br>
-      <strong>Bedeutung:</strong> Direkter Beweis, dass Elektronen Welleneigenschaften haben. De Broglies Hypothese bestätigt!
-    </div>
-  </div>
-
-  <h2 class="c-h2">Das Einzelelektronen-Doppelspaltexperiment</h2>
-  <p class="c-p">Das Gruseligste kommt jetzt: Tonomura und Kollegen (1989) wiederholten das Doppelspaltexperiment mit Elektronen, aber so langsam, dass <strong>niemals zwei Elektronen gleichzeitig</strong> im Aufbau waren:</p>
-
-  <ul class="c-list">
-    <li><strong>Elektron 1</strong> trifft auf Schirm → ein einzelner Punkt (Teilchenverhalten)</li>
-    <li><strong>Elektron 2</strong> trifft auf Schirm → ein anderer einzelner Punkt (Teilchenverhalten)</li>
-    <li>Nach <strong>100 Elektronen</strong>: zufällig aussehende Punkte</li>
-    <li>Nach <strong>10.000 Elektronen</strong>: Interferenzmuster beginnt sichtbar zu werden</li>
-    <li>Nach <strong>70.000 Elektronen</strong>: klares Interferenzmuster (Wellenverhalten!)</li>
-  </ul>
-
-  <p class="c-p">Jedes einzelne Elektron „weiß" von beiden Spalten und interferiert mit sich selbst — obwohl es im Experiment allein war. Das ist das Wesen des Quantenmechanik.</p>
-
-  <div class="box box-red">
-    <div class="box-title">🎯 Klausur — Das musst du können</div>
-    <div class="box-body">
-      1. Erklären: Interferenzmuster = Wellencharakter; punktförmiges Auftreffen = Teilchencharakter<br>
-      2. Doppelspalt-Formeln anwenden: d·sin(θ) = n·λ und Δy = λ·L/d<br>
-      3. De-Broglie-Wellenlänge berechnen: λ = h/(m·v) oder λ = h/√(2·m·e·U)<br>
-      4. Beschreiben, was im Einzelelektronen-Experiment passiert<br>
-      5. Erklären, warum das Interferenzmuster verschwindet, wenn man den Weg misst
-    </div>
-  </div>
+  <div class="box box-red"><div class="box-title">🎯 Klausur</div><div class="box-body">1. Interferenzmuster = Wellencharakter; punktförmiges Auftreffen = Teilchencharakter<br>2. d·sin(θ) = n·λ und Δy = λ·L/d anwenden<br>3. λ = h/(mv) oder λ = h/√(2m·e·U) berechnen<br>4. Warum verschwindet Interferenz bei Wegmessung? (Superposition zerstört)</div></div>
 </section>
 
-<!-- ════════════════════════════════════════════════ -->
-<!-- 3. ÜBERLAGERUNGSZUSTAND & KOLLAPS -->
-<!-- ════════════════════════════════════════════════ -->
+<!-- ===== 3. ÜBERLAGERUNG & KOLLAPS ===== -->
 <section id="s3" class="topic-section">
   <div class="section-tag">Thema 03</div>
-  <h1 class="section-title">Überlagerungszustand &amp;<br>Kollaps der Wellenfunktion</h1>
-  <p class="section-subtitle">Was ist ein Quantenteilchen eigentlich, bevor man es misst? Die erschreckende Antwort der Quantenmechanik.</p>
+  <h1 class="section-title">Überlagerungszustand &amp; Kollaps der Wellenfunktion</h1>
+  <p class="section-subtitle">Was ist ein Quantenteilchen wirklich, bevor man es misst?</p>
 
-  <h2 class="c-h2">Die Wellenfunktion ψ (Psi)</h2>
-  <p class="c-p">In der Quantenmechanik wird der Zustand eines Teilchens durch die <em>Wellenfunktion ψ</em> (griech. Psi) vollständig beschrieben. Sie ist keine klassische Welle im Raum, sondern eine abstrakte mathematische Funktion — komplex-wertig (mit Real- und Imaginärteil).</p>
-  <p class="c-p">Max Born gab ihr 1926 ihre physikalische Bedeutung — die sogenannte Borns Wahrscheinlichkeitsinterpretation:</p>
-
-  <div class="formula-block">
-    <div class="formula-label">Borns Wahrscheinlichkeitsinterpretation</div>
-    <div class="formula-main">P(x) = |ψ(x)|²</div>
-    <div class="formula-desc">P(x): Wahrscheinlichkeitsdichte, das Teilchen an Ort x zu finden [m⁻¹]<br>Normierungsbedingung: ∫|ψ(x)|² dx = 1  (Gesamtwahrscheinlichkeit = 100%)<br>|ψ|² ist immer reell und nicht-negativ (Betrag im Quadrat)</div>
-  </div>
-
-  <p class="c-p"><strong>Was das bedeutet:</strong> BEVOR man misst, befindet sich das Teilchen nicht an einem bestimmten Ort. Es hat nur eine Wahrscheinlichkeit, an verschiedenen Orten zu sein. Die Wellenfunktion beschreibt diese Wahrscheinlichkeitsverteilung über den ganzen Raum.</p>
+  <h2 class="c-h2">Die Wellenfunktion ψ</h2>
+  <p class="c-p">Der Zustand eines Quantenteilchens wird durch die Wellenfunktion ψ (Psi) vollständig beschrieben. Max Born (1926) gab ihr ihre physikalische Bedeutung:</p>
+  <div class="formula-block"><div class="formula-label">Borns Wahrscheinlichkeitsinterpretation</div><div class="formula-main">P(x) = |ψ(x)|²</div><div class="formula-desc">P(x): Wahrscheinlichkeitsdichte am Ort x  |  Normierung: ∫|ψ|² dx = 1<br>Vor der Messung hat das Teilchen KEINEN definierten Ort — nur Wahrscheinlichkeiten!</div></div>
 
   <h2 class="c-h2">Das Superpositionsprinzip</h2>
-  <p class="c-p">Das <em>Superpositionsprinzip</em> ist eines der fundamentalen Axiome der Quantenmechanik: Wenn ψ₁ und ψ₂ gültige Wellenfunktionen sind, dann ist jede Linearkombination α·ψ₁ + β·ψ₂ ebenfalls eine gültige Wellenfunktion.</p>
+  <p class="c-p">Wenn ψ₁ und ψ₂ gültige Zustände sind, ist jede Linearkombination ebenfalls gültig. Das Teilchen ist <em>gleichzeitig in mehreren Zuständen</em>:</p>
+  <div class="formula-block"><div class="formula-label">Superposition</div><div class="formula-main">ψ_gesamt = α · ψ₁ + β · ψ₂</div><div class="formula-desc">|α|² + |β|² = 1  |  α, β: komplexe Amplituden<br>Wichtig: Man addiert AMPLITUDEN, nicht Wahrscheinlichkeiten → Interferenzterme!</div></div>
 
-  <div class="formula-block">
-    <div class="formula-label">Superposition (Überlagerungsprinzip)</div>
-    <div class="formula-main">ψ<sub>gesamt</sub> = α · ψ₁ + β · ψ₂</div>
-    <div class="formula-desc">α, β: komplexe Amplituden (Wahrscheinlichkeitsamplituden)  |  |α|² + |β|² = 1<br>Das Teilchen befindet sich gleichzeitig in BEIDEN Zuständen 1 und 2</div>
-  </div>
-
-  <p class="c-p"><strong>Konsequenz für den Doppelspalt:</strong> Das Elektron geht gleichzeitig durch Spalt 1 UND durch Spalt 2. Beide Möglichkeiten existieren gleichzeitig als Superposition:</p>
-
-  <div class="formula-block">
-    <div class="formula-label">Doppelspalt-Superposition</div>
-    <div class="formula-main">ψ = ψ<sub>Spalt1</sub> + ψ<sub>Spalt2</sub></div>
-    <div class="formula-desc">Interferenzmuster entsteht weil Wellenfunktionen addiert werden (nicht Wahrscheinlichkeiten!)<br>|ψ₁ + ψ₂|² ≠ |ψ₁|² + |ψ₂|²  →  Interferenzterme entstehen!</div>
-  </div>
-
-  <div class="box box-purple">
-    <div class="box-title">🔑 Der entscheidende Unterschied</div>
-    <div class="box-body">Klassisch addiert man Wahrscheinlichkeiten: P = P₁ + P₂ (kein Interferenzterm)<br>Quantenmechanisch addiert man Amplituden: ψ = ψ₁ + ψ₂, dann P = |ψ|² = |ψ₁+ψ₂|²<br>Das ergibt: P = |ψ₁|² + |ψ₂|² + 2·Re(ψ₁*·ψ₂) ← DAS ist der Interferenzterm!<br>Genau dieser Term ist verantwortlich für die hellen und dunklen Streifen!</div>
-  </div>
+  <div class="box box-purple"><div class="box-title">🔑 Der entscheidende Unterschied</div><div class="box-body">Klassisch: P = P₁ + P₂ (kein Interferenzterm)<br>Quantenmechanisch: ψ = ψ₁ + ψ₂ → P = |ψ₁+ψ₂|² = |ψ₁|² + |ψ₂|² + 2·Re(ψ₁*·ψ₂)<br>Der letzte Term ist der Interferenzterm — er erzeugt die hellen und dunklen Streifen!</div></div>
 
   <h2 class="c-h2">Der Kollaps der Wellenfunktion</h2>
-  <p class="c-p">Was passiert, wenn wir messen? Sobald ein Messgerät den Zustand des Teilchens feststellt — z. B. ein Detektor, der anzeigt, durch welchen Spalt das Elektron geht — passiert etwas Abruptes:</p>
+  <p class="c-p">Sobald eine Messung stattfindet, bricht die Wellenfunktion aus dem Überlagerungszustand auf einen einzigen Eigenzustand zusammen — den gemessenen. Das ist der <strong>Kollaps der Wellenfunktion</strong>. Er ist:</p>
+  <ul class="c-list">
+    <li><strong>Abrupt:</strong> Passiert schlagartig, nicht graduell</li>
+    <li><strong>Irreversibel:</strong> Die Superposition ist danach zerstört</li>
+    <li><strong>Zufällig:</strong> Welcher Zustand herauskommt, ist nur statistisch vorhersagbar (Wahrscheinlichkeit |α|² bzw. |β|²)</li>
+    <li><strong>Fundamental:</strong> Kein Messproblem, sondern Naturgesetz</li>
+  </ul>
 
-  <div class="highlight-quote">Die Wellenfunktion kollabiert schlagartig aus dem Überlagerungszustand in einen einzigen Zustand — den gemessenen.</div>
+  <div class="box box-blue"><div class="box-title">📌 Schrödingers Katze</div><div class="box-body">Gedankenexperiment: Eine Katze in einer Kiste ist quantenmechanisch gleichzeitig lebendig UND tot (Superposition), solange man nicht hineinschaut. Erst das Öffnen der Kiste (= Messung) kollabiert den Zustand auf lebendig ODER tot. Zeigt die Absurdität, wenn man Quantenmechanik auf Makroobjekte anwendet.</div></div>
 
-  <div class="steps">
-    <div class="step">
-      <div class="step-num">1</div>
-      <div class="step-content">
-        <div class="step-title">Vor der Messung: Superposition</div>
-        <div class="step-desc">ψ = α·ψ₁ + β·ψ₂. Das Teilchen ist in beiden Zuständen gleichzeitig. Die Wellenfunktion ist räumlich ausgedehnt und interferiert mit sich selbst.</div>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-num">2</div>
-      <div class="step-content">
-        <div class="step-title">Messung / Wechselwirkung mit Detektor</div>
-        <div class="step-desc">Das Messgerät wechselwirkt mit dem Quantensystem. Dieser Prozess ist irreversibel und lässt sich quantenmechanisch nur statistisch vorhersagen.</div>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-num">3</div>
-      <div class="step-content">
-        <div class="step-title">Kollaps: Ergebnis wird festgestellt</div>
-        <div class="step-desc">Die Wellenfunktion kollabiert auf einen Eigenzustand: entweder ψ₁ (Wahrscheinlichkeit |α|²) oder ψ₂ (Wahrscheinlichkeit |β|²). Dieser Prozess ist zufällig aber mit bekannten Wahrscheinlichkeiten.</div>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-num">4</div>
-      <div class="step-content">
-        <div class="step-title">Nach der Messung: Defekter Eigenzustand</div>
-        <div class="step-desc">Das Teilchen ist jetzt in einem definiten Zustand. Eine sofortige zweite Messung derselben Größe ergibt dasselbe Ergebnis (das Teilchen wurde durch die Messung präpariert).</div>
-      </div>
-    </div>
-  </div>
-
-  <h2 class="c-h2">Warum verschwindet die Interferenz?</h2>
-  <p class="c-p">Wenn man im Doppelspaltexperiment feststellt, durch welchen Spalt das Elektron geht (Weg-Information), kollabiert die Wellenfunktion auf genau eine der beiden Möglichkeiten. Damit existiert nur noch ψ₁ ODER ψ₂ — nicht mehr beide. Der Interferenzterm verschwindet, weil keine Superposition mehr vorhanden ist.</p>
-
-  <div class="compare-grid">
-    <div class="compare-cell klassisch"><h4>Weg unbekannt (keine Messung)</h4><p>ψ = ψ₁ + ψ₂ → Superposition erhalten → Interferenzterme vorhanden → Interferenzmuster sichtbar</p></div>
-    <div class="compare-cell quantum"><h4>Weg bekannt (Messung)</h4><p>Kollaps auf ψ₁ ODER ψ₂ → keine Superposition mehr → kein Interferenzterm → kein Muster</p></div>
-  </div>
-
-  <div class="box box-blue">
-    <div class="box-title">📌 Schrödingers Katze</div>
-    <div class="box-body">Gedankenexperiment von Erwin Schrödinger (1935): Eine Katze sitzt in einer Kiste. Ein radioaktiver Kern kann zerfallen (50%) und dadurch über eine Mechanik die Katze töten. Nach der Quantenmechanik befindet sich der Kern in einem Überlagerungszustand: zerfallen UND nicht zerfallen. Also ist auch die Katze gleichzeitig tot UND lebendig — solange man nicht hineinschaut.<br><br>Erst das Öffnen der Kiste (= Messung) kollabiert den Zustand auf lebendig ODER tot.<br><br>Schrödinger wollte damit zeigen, wie absurd es ist, Quantenmechanik auf makroskopische Objekte anzuwenden. In der Praxis verhindert Dekohärenz (Wechselwirkung mit der Umgebung) solche makroskopischen Superpositionen.</div>
-  </div>
-
-  <div class="box box-red">
-    <div class="box-title">🎯 Klausur — Das musst du können</div>
-    <div class="box-body">
-      1. Erklären: Was ist die Wellenfunktion ψ? (Wahrscheinlichkeitsamplitude, |ψ|² = Wahrscheinlichkeitsdichte)<br>
-      2. Superpositionsprinzip: Teilchen ist gleichzeitig in mehreren Zuständen<br>
-      3. Kollaps: Was passiert bei einer Messung? (Superposition → ein definierter Zustand)<br>
-      4. Warum verschwindet Interferenz bei Weg-Messung? (Superposition zerstört)<br>
-      5. Unterschied: klassisch addiert man P, quantenmechanisch addiert man ψ → Interferenz!
-    </div>
-  </div>
+  <div class="box box-red"><div class="box-title">🎯 Klausur</div><div class="box-body">1. Wellenfunktion: |ψ|² = Wahrscheinlichkeitsdichte<br>2. Superposition: Teilchen ist gleichzeitig in mehreren Zuständen<br>3. Kollaps: Messung → Superposition bricht auf einen Zustand zusammen<br>4. Warum verschwindet Interferenz? (Superposition bei Wegmessung zerstört)<br>5. Klassisch: P addiert. Quantenmechanisch: ψ addiert → Interferenz!</div></div>
 </section>
 
-<!-- ════════════════════════════════════════════════ -->
-<!-- 4. WELLENPAKETE -->
-<!-- ════════════════════════════════════════════════ -->
+<!-- ===== 4. WELLENPAKETE ===== -->
 <section id="s4" class="topic-section">
   <div class="section-tag">Thema 04</div>
-  <h1 class="section-title">Wellenpakete &amp;<br>Unschärferelation</h1>
-  <p class="section-subtitle">Warum man Ort und Impuls eines Teilchens niemals gleichzeitig genau kennen kann — und das ist kein Messproblem.</p>
+  <h1 class="section-title">Wellenpakete &amp; Unschärferelation</h1>
+  <p class="section-subtitle">Warum man Ort und Impuls niemals gleichzeitig genau kennen kann — kein Messproblem, sondern Naturgesetz.</p>
 
-  <h2 class="c-h2">Das Problem: Welle vs. Teilchen</h2>
-  <p class="c-p">Eine ideale monochromatische Welle (eine einzige Wellenlänge) hat einen exakt definierten Impuls (p = h/λ), aber sie erstreckt sich räumlich von −∞ bis +∞ — der Ort ist völlig unbekannt. Das ist kein realistisches Modell für ein Teilchen, das sich irgendwo im Raum befinden soll.</p>
+  <h2 class="c-h2">Das Wellenpaket</h2>
+  <p class="c-p">Eine ideale monochromatische Welle hat exakt definierten Impuls (p = h/λ), aber ist räumlich von −∞ bis +∞ ausgedehnt — kein realistisches Teilchenmodell. Ein <em>Wellenpaket</em> entsteht durch Überlagerung vieler Wellen mit leicht verschiedenen Wellenlängen: konstruktive Interferenz in einem Bereich, destruktive außerhalb → räumlich lokalisiertes Paket.</p>
+  <p class="c-p">Je schmaler das Paket (kleines Δx) → desto mehr verschiedene Wellenlängen nötig → desto größer die Impulsunschärfe Δp. Das ist die direkte Anschauung der Unschärferelation.</p>
 
-  <p class="c-p">Umgekehrt: Ein perfekt lokalisiertes Teilchen (exakt an einem Punkt) hätte eine Delta-Funktion als Ortsdarstellung — aber diese enthält nach der Fourier-Mathematik alle möglichen Wellenlängen → der Impuls ist völlig unbestimmt.</p>
+  <h2 class="c-h2">Heisenbergsche Unschärferelation</h2>
+  <div class="formula-block"><div class="formula-label">Ort-Impuls-Unschärfe</div><div class="formula-main">Δx · Δp ≥ ℏ / 2</div><div class="formula-desc">ℏ = h/(2π) = 1,055×10⁻³⁴ J·s  |  Δx: Ortsunschärfe  |  Δp: Impulsunschärfe<br>Das ist KEIN Messproblem — das Teilchen BESITZT keinen scharf definierten Ort und Impuls gleichzeitig!</div></div>
+  <div class="formula-block"><div class="formula-label">Energie-Zeit-Unschärfe</div><div class="formula-main">ΔE · Δt ≥ ℏ / 2</div><div class="formula-desc">ΔE: Energieunschärfe  |  Δt: Lebensdauer des Zustands<br>Kurz lebende Zustände → breite Spektrallinien (natürliche Linienbreite)</div></div>
 
-  <h2 class="c-h2">Das Wellenpaket — ein Kompromiss</h2>
-  <p class="c-p">Die Lösung: Man überlagert (addiert) viele Wellen mit leicht unterschiedlichen Wellenlängen. Durch konstruktive Interferenz in einem bestimmten Raumbereich und destruktive Interferenz überall sonst entsteht ein räumlich begrenztes Wellenpaket:</p>
+  <div class="box box-blue"><div class="box-title">📐 Rechenbeispiel</div><div class="box-body">Elektron auf Δx = 0,1 nm lokalisiert:<br>Δp ≥ ℏ/(2·Δx) = 1,055×10⁻³⁴ / (2×10⁻¹⁰) ≈ 5,3×10⁻²⁵ kg·m/s<br>Δv = Δp/m_e ≈ 5,3×10⁻²⁵ / 9,11×10⁻³¹ ≈ 5,8×10⁵ m/s (fast 0,2% Lichtgeschwindigkeit!)</div></div>
 
-  <ul class="c-list">
-    <li>Man addiert z. B. 100 Sinuswellen mit Wellenlängen von λ₀ − Δλ bis λ₀ + Δλ</li>
-    <li>Dort wo sie gleichphasig sind, verstärken sie sich → Wellenpaket-Körper</li>
-    <li>Links und rechts davon löschen sie sich durch Phasenverschüsse aus → kein Signal</li>
-    <li>Das Ergebnis: eine lokalisierte Wellenfunktion — das Wellenpaket</li>
-  </ul>
-
-  <div class="box box-blue">
-    <div class="box-title">🌊 Mathematisch: Fourier-Synthese</div>
-    <div class="box-body">Ein Wellenpaket ψ(x) entsteht durch die Fourier-Transformation einer Impulsamplitude φ(p):<br><br>ψ(x) = ∫ φ(p) · e^(ipx/ℏ) dp<br><br>Je breiter φ(p) (viele Impulse, große Δp), desto schmaler das Ortspaket (kleines Δx). Das ist direkt die Unschärferelation!</div>
-  </div>
-
-  <h2 class="c-h2">Die Heisenbergsche Unschärferelation</h2>
-  <p class="c-p">Werner Heisenberg erkannte 1927, dass diese mathematische Verknüpfung kein technisches Problem ist, sondern ein <strong>Naturgesetz</strong>. Die Heisenbergsche Unschärferelation:</p>
-
-  <div class="formula-block">
-    <div class="formula-label">Ort-Impuls-Unschärfe (Heisenberg)</div>
-    <div class="formula-main">Δx · Δp ≥ ℏ / 2</div>
-    <div class="formula-desc">Δx: Standardabweichung des Ortes (Ortsunschärfe)  |  Δp: Standardabweichung des Impulses<br>ℏ = h/(2π) = 1,055 × 10⁻³⁴ J·s (reduziertes Plancksches Wirkungsquantum)<br>Vereinfacht (Abschätzung): Δx · Δp ≥ h/(4π) ≈ ℏ/2</div>
-  </div>
-
-  <div class="formula-block">
-    <div class="formula-label">Energie-Zeit-Unschärfe</div>
-    <div class="formula-main">ΔE · Δt ≥ ℏ / 2</div>
-    <div class="formula-desc">ΔE: Energieunschärfe eines Zustands  |  Δt: Lebensdauer des Zustands<br>Je kürzer ein Zustand lebt → desto unschärfer seine Energie → breitere Spektrallinien</div>
-  </div>
-
-  <h2 class="c-h2">Was bedeutet das wirklich?</h2>
-  <p class="c-p">Die Unschärferelation sagt NICHT:</p>
-  <ul class="c-list">
-    <li>„Unsere Messgeräte sind zu ungenau" — Nein, es ist fundamental</li>
-    <li>„Das Teilchen HAT Ort und Impuls, wir kennen ihn nur nicht" — Nein, es gibt diese Werte gar nicht gleichzeitig</li>
-    <li>„Man stört das Teilchen bei der Messung" — Das ist eine vereinfachte, unvollständige Erklärung</li>
-  </ul>
-
-  <p class="c-p">Die Unschärferelation sagt: Ein Teilchen <strong>besitzt keine gleichzeitig scharf definierten Werte</strong> für Ort und Impuls. Das ist eine ontologische Aussage über die Natur der Realität.</p>
-
-  <h2 class="c-h2">Berechnungsbeispiele</h2>
-  <div class="box box-blue">
-    <div class="box-title">📐 Beispiel 1: Elektron in einem Atom</div>
-    <div class="box-body">Elektron ist auf Δx = 0,1 nm = 10⁻¹⁰ m lokalisiert (Atomgröße).<br>Minimale Impulsunschärfe: Δp ≥ ℏ/(2·Δx) = 1,055×10⁻³⁴ / (2×10⁻¹⁰) ≈ 5,3×10⁻²⁵ kg·m/s<br>Geschwindigkeitsunschärfe: Δv = Δp/m_e = 5,3×10⁻²⁵ / 9,11×10⁻³¹ ≈ 5,8×10⁵ m/s ≈ 0,2% der Lichtgeschwindigkeit!</div>
-  </div>
-  <div class="box box-blue">
-    <div class="box-title">📐 Beispiel 2: Angeregter Atomzustand</div>
-    <div class="box-body">Ein angeregter Zustand hat eine Lebensdauer von Δt = 10⁻⁸ s.<br>Minimale Energieunschärfe: ΔE ≥ ℏ/(2·Δt) = 1,055×10⁻³⁴ / (2×10⁻⁸) ≈ 5,3×10⁻²⁷ J ≈ 3,3×10⁻⁸ eV<br>Das führt zur natürlichen Linienbreite von Spektrallinien!</div>
-  </div>
-
-  <div class="box box-red">
-    <div class="box-title">🎯 Klausur — Das musst du können</div>
-    <div class="box-body">
-      1. Erklären, was ein Wellenpaket ist: Überlagerung vieler Wellen mit verschiedenen Wellenlängen<br>
-      2. Zusammenhang Wellenpaket ↔ Unschärfe: schmales Paket (kleines Δx) → viele Wellenlängen → großes Δp<br>
-      3. Formel anwenden: Δx·Δp ≥ ℏ/2 — Δp aus gegebenem Δx berechnen<br>
-      4. Philosophische Aussage: Unschärfe ist KEINE Messunsicherheit, sondern fundamental
-    </div>
-  </div>
+  <div class="box box-red"><div class="box-title">🎯 Klausur</div><div class="box-body">1. Wellenpaket = Überlagerung vieler Wellen → räumlich lokalisiert<br>2. Schmales Paket (kleines Δx) → viele λ → großes Δp<br>3. Δx·Δp ≥ ℏ/2 anwenden und Δp aus Δx berechnen<br>4. Unschärfe ist FUNDAMENTAL — keine Messungenauigkeit!</div></div>
 </section>
 
-<!-- ════════════════════════════════════════════════ -->
-<!-- 5. DISKRETE ENERGIEWERTE -->
-<!-- ════════════════════════════════════════════════ -->
+<!-- ===== 5. DISKRETE ENERGIEWERTE ===== -->
 <section id="s5" class="topic-section">
   <div class="section-tag">Thema 05</div>
   <h1 class="section-title">Diskrete Energiewerte</h1>
-  <p class="section-subtitle">Warum Elektronen in Atomen nur ganz bestimmte Energien haben können — und warum das Atome stabil macht.</p>
+  <p class="section-subtitle">Warum Elektronen in Atomen nur bestimmte Energien haben können — und warum das Atome stabil macht.</p>
 
   <h2 class="c-h2">Das Problem mit dem klassischen Atommodell</h2>
-  <p class="c-p">Im Rutherford'schen Atommodell (1911) kreisen Elektronen wie Planeten um den Kern. Das scheitert aus folgendem Grund: Ein kreisförmig bewegtes Elektron ist eine beschleunigte Ladung. Beschleunigte Ladungen strahlen nach der klassischen Elektrodynamik kontinuierlich elektromagnetische Wellen ab. Das Elektron würde Energie verlieren, seine Bahn spiralförmig verkleinern, und in weniger als 10⁻¹⁰ Sekunden in den Kern stürzen. Atome wären instabil — was offensichtlich nicht der Realität entspricht!</p>
+  <p class="c-p">Im Rutherford-Modell kreisen Elektronen um den Kern. Problem: Beschleunigte Ladungen strahlen elektromagnetisch → Elektron verliert Energie → spiralisiert in den Kern in &lt;10⁻¹⁰ s. Atome wären instabil. Das ist falsch!</p>
 
-  <h2 class="c-h2">Bohrs Atommodell — Die 3 Postulate</h2>
-
+  <h2 class="c-h2">Bohrs 3 Postulate</h2>
   <div class="steps">
-    <div class="step">
-      <div class="step-num">1</div>
-      <div class="step-content">
-        <div class="step-title">Stationäre Bahnen (keine Abstrahlung)</div>
-        <div class="step-desc">Elektronen bewegen sich auf bestimmten erlaubten Kreisbahnen (stationären Zuständen), ohne Energie abzustrahlen. Auf diesen Bahnen ist das Elektron "quantenmechanisch stabil".</div>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-num">2</div>
-      <div class="step-content">
-        <div class="step-title">Drehimpulsquantisierung</div>
-        <div class="step-desc">Auf erlaubten Bahnen ist der Betrag des Drehimpulses L ein ganzzahliges Vielfaches von ℏ: L = n·ℏ (n = 1, 2, 3, ...). n heißt Hauptquantenzahl. Das ist die Quantenbedingung.</div>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-num">3</div>
-      <div class="step-content">
-        <div class="step-title">Quantensprung (Emission/Absorption)</div>
-        <div class="step-desc">Ein Elektron kann von einer Bahn (Energieniveau) zu einer anderen springen. Beim Sprung nach unten wird ein Photon emittiert (h·f = ΔE). Beim Sprung nach oben wird ein Photon mit genau dieser Energie absorbiert.</div>
-      </div>
-    </div>
+    <div class="step"><div class="step-num">1</div><div class="step-content"><div class="step-title">Stationäre Bahnen</div><div class="step-desc">Elektronen bewegen sich auf bestimmten erlaubten Kreisbahnen ohne Abstrahlung.</div></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-content"><div class="step-title">Drehimpulsquantisierung</div><div class="step-desc">Auf erlaubten Bahnen gilt: L = n·ℏ  (n = 1, 2, 3, ...)</div></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-content"><div class="step-title">Quantensprung</div><div class="step-desc">Übergang zwischen Niveaus: Photon mit E = ΔE wird emittiert (nach unten) oder absorbiert (nach oben).</div></div></div>
   </div>
 
   <h2 class="c-h2">Energieniveaus des Wasserstoffatoms</h2>
-  <p class="c-p">Aus Bohrs Quantenbedingung lassen sich die Radien der erlaubten Bahnen und daraus die Energien berechnen:</p>
-
-  <div class="formula-block">
-    <div class="formula-label">Bohr'sche Energieniveaus (Wasserstoff)</div>
-    <div class="formula-main">E<sub>n</sub> = −13,6 eV / n²</div>
-    <div class="formula-desc">n = 1, 2, 3, ... (Hauptquantenzahl)  |  E₁ = −13,6 eV (Grundzustand)<br>Negatives Vorzeichen: Elektron ist gebunden (muss Energie zugeführt werden zum Lösen)<br>E → 0 für n → ∞ (freies Elektron)</div>
-  </div>
+  <div class="formula-block"><div class="formula-label">Bohr'sche Energieniveaus</div><div class="formula-main">E_n = −13,6 eV / n²</div><div class="formula-desc">n = 1, 2, 3, ...  |  E₁ = −13,6 eV (Grundzustand)  |  E∞ = 0 (freies Elektron)<br>Negativ: Elektron ist gebunden. Energie wird gebraucht, um es zu lösen.</div></div>
 
   <div class="energy-diagram">
-    <div style="font-size:11px; color:var(--text3); margin-bottom:16px; letter-spacing:1px; text-transform:uppercase;">Energieniveauschema Wasserstoff</div>
-    <div class="energy-level">
-      <div class="level-label">n = ∞</div>
-      <div class="level-line" style="border-color:var(--text3)"></div>
-      <div class="level-energy">E = 0 eV</div>
-    </div>
-    <div class="level-gap"><div class="level-gap-arrow">↑ Ionisierung</div></div>
-    <div class="energy-level">
-      <div class="level-label">n = 4</div>
-      <div class="level-line" style="border-color:#9fa8da"></div>
-      <div class="level-energy">−0,85 eV</div>
-    </div>
+    <div style="font-size:11px;color:var(--text3);margin-bottom:16px;text-transform:uppercase;letter-spacing:1px">Energieniveauschema — Wasserstoff</div>
+    <div class="energy-level"><div class="level-label">n = ∞</div><div class="level-line" style="border-color:var(--text3)"></div><div class="level-energy">0 eV</div></div>
+    <div class="level-gap"><div class="level-gap-arrow">↑ Ionisierung (13,6 eV)</div></div>
+    <div class="energy-level"><div class="level-label">n = 4</div><div class="level-line" style="border-color:#9fa8da"></div><div class="level-energy">−0,85 eV</div></div>
     <div class="level-gap"></div>
-    <div class="energy-level">
-      <div class="level-label">n = 3</div>
-      <div class="level-line" style="border-color:#80cbc4"></div>
-      <div class="level-energy">−1,51 eV</div>
-    </div>
-    <div class="level-gap"></div>
-    <div class="energy-level">
-      <div class="level-label">n = 2</div>
-      <div class="level-line" style="border-color:#80deea"></div>
-      <div class="level-energy">−3,40 eV</div>
-    </div>
-    <div class="level-gap"><div class="level-gap-arrow">← Balmer-Serie (sichtbar)</div></div>
-    <div class="energy-level">
-      <div class="level-label">n = 1</div>
-      <div class="level-line" style="border-color:var(--accent); border-width: 3px"></div>
-      <div class="level-energy" style="color:var(--accent)">−13,6 eV</div>
-    </div>
-    <div style="font-size:11px; color:var(--text3); margin-top:12px;">Grundzustand (n=1) — tiefste Energie</div>
+    <div class="energy-level"><div class="level-label">n = 3</div><div class="level-line" style="border-color:#80cbc4"></div><div class="level-energy">−1,51 eV</div></div>
+    <div class="level-gap"><div class="level-gap-arrow">← Balmer (sichtbar)</div></div>
+    <div class="energy-level"><div class="level-label">n = 2</div><div class="level-line" style="border-color:#80deea"></div><div class="level-energy">−3,40 eV</div></div>
+    <div class="level-gap" style="height:36px"></div>
+    <div class="energy-level"><div class="level-label" style="color:var(--accent)">n = 1</div><div class="level-line" style="border-color:var(--accent);border-width:3px"></div><div class="level-energy" style="color:var(--accent)">−13,6 eV</div></div>
+    <div style="font-size:11px;color:var(--text3);margin-top:12px">Grundzustand</div>
   </div>
 
-  <h2 class="c-h2">Energiedifferenz und Photon beim Quantensprung</h2>
+  <div class="formula-block"><div class="formula-label">Photon beim Quantensprung</div><div class="formula-main">ΔE = E_n2 − E_n1 = h · f = h · c / λ</div><div class="formula-desc">Nützlich: λ[nm] = 1240 eV·nm / ΔE[eV]</div></div>
 
-  <div class="formula-block">
-    <div class="formula-label">Energiedifferenz beim Quantensprung</div>
-    <div class="formula-main">ΔE = E<sub>n2</sub> − E<sub>n1</sub> = 13,6 eV · (1/n₁² − 1/n₂²)</div>
-    <div class="formula-desc">n₂ > n₁  |  Emission (Sprung nach unten): Photon mit E = ΔE wird ausgestrahlt<br>Absorption (Sprung nach oben): Photon mit E = ΔE wird aufgenommen</div>
-  </div>
+  <div class="c-table-wrap"><table class="c-table">
+    <tr><th>Serie</th><th>Endniveau n₁</th><th>Bereich</th></tr>
+    <tr><td>Lyman</td><td>n₁ = 1</td><td>UV (Übergänge zu n=1)</td></tr>
+    <tr><td>Balmer</td><td>n₁ = 2</td><td>Sichtbar (Übergänge zu n=2)</td></tr>
+    <tr><td>Paschen</td><td>n₁ = 3</td><td>Infrarot (Übergänge zu n=3)</td></tr>
+  </table></div>
 
-  <div class="formula-block">
-    <div class="formula-label">Wellenlänge des emittierten Photons</div>
-    <div class="formula-main">λ = h · c / ΔE</div>
-    <div class="formula-desc">λ: Wellenlänge in m  |  h·c = 1,986×10⁻²⁵ J·m = 1240 eV·nm<br>Nützlich: λ[nm] = 1240 eV·nm / ΔE[eV]</div>
-  </div>
-
-  <h2 class="c-h2">Die Spektralserien des Wasserstoffs</h2>
-  <div class="c-table-wrap">
-    <table class="c-table">
-      <tr><th>Serie</th><th>Endniveau n₁</th><th>Startniveau n₂</th><th>Spektralbereich</th><th>Wichtige Linien</th></tr>
-      <tr><td>Lyman-Serie</td><td>n₁ = 1</td><td>n₂ = 2,3,4,...</td><td>UV (10–122 nm)</td><td>Ly-α: 121,6 nm</td></tr>
-      <tr><td>Balmer-Serie</td><td>n₁ = 2</td><td>n₂ = 3,4,5,...</td><td>Sichtbar (365–656 nm)</td><td>Hα: 656 nm (rot), Hβ: 486 nm (blaugrün)</td></tr>
-      <tr><td>Paschen-Serie</td><td>n₁ = 3</td><td>n₂ = 4,5,6,...</td><td>Infrarot (820 nm–)</td><td>IR-Bereich</td></tr>
-    </table>
-  </div>
-
-  <h2 class="c-h2">Ionisierungsenergie</h2>
-  <div class="formula-block">
-    <div class="formula-label">Ionisierungsenergie Wasserstoff</div>
-    <div class="formula-main">E<sub>ion</sub> = |E₁| = 13,6 eV</div>
-    <div class="formula-desc">Energie, um Elektron vom Grundzustand (n=1) vollständig aus dem Atom zu lösen (n→∞)<br>Allgemein für Übergang von n₁ nach n→∞: E_ion = 13,6 eV / n₁²</div>
-  </div>
-
-  <div class="box box-red">
-    <div class="box-title">🎯 Klausur — Das musst du können</div>
-    <div class="box-body">
-      1. E_n = −13,6 eV/n² auswendig kennen und anwenden<br>
-      2. Energiedifferenz berechnen: ΔE = |E_n2 − E_n1|<br>
-      3. Wellenlänge des Photons: λ = h·c/ΔE oder λ[nm] = 1240/ΔE[eV]<br>
-      4. Frequenz: f = ΔE/h<br>
-      5. Benennen können, zu welcher Serie ein Übergang gehört (Lyman, Balmer, Paschen)<br>
-      6. Ionisierungsenergie erklären und berechnen
-    </div>
-  </div>
+  <div class="box box-red"><div class="box-title">🎯 Klausur</div><div class="box-body">1. E_n = −13,6 eV/n² auswendig!<br>2. ΔE = |E_n2 − E_n1| berechnen<br>3. λ = h·c/ΔE oder λ[nm] = 1240/ΔE[eV]<br>4. Ionisierungsenergie = |E₁| = 13,6 eV</div></div>
 </section>
 
-<!-- ════════════════════════════════════════════════ -->
-<!-- 6. FRANCK-HERTZ -->
-<!-- ════════════════════════════════════════════════ -->
+<!-- ===== 6. FRANCK-HERTZ ===== -->
 <section id="s6" class="topic-section">
   <div class="section-tag">Thema 06</div>
   <h1 class="section-title">Franck-Hertz-Versuch</h1>
   <p class="section-subtitle">Der direkte experimentelle Beweis für diskrete Energieniveaus — Nobel-Preis 1925.</p>
 
-  <h2 class="c-h2">Ziel und Bedeutung</h2>
-  <p class="c-p">Der Franck-Hertz-Versuch (James Franck & Gustav Hertz, 1914) ist der <strong>direkteste experimentelle Beweis</strong> für die Existenz diskreter Energieniveaus in Atomen. Er zeigt, dass Elektronen Energie an Atome nur in bestimmten, festen Portionen (Quanten) übertragen können — nicht beliebig viel.</p>
-
-  <h2 class="c-h2">Versuchsaufbau im Detail</h2>
+  <h2 class="c-h2">Versuchsaufbau</h2>
   <div class="exp-box">
-    <div class="exp-header">
-      <span class="exp-icon">⚗️</span>
-      <span class="exp-title">Versuchsaufbau der Franck-Hertz-Röhre</span>
-    </div>
+    <div class="exp-header"><span class="exp-icon">⚗️</span><span class="exp-title">Franck-Hertz-Röhre</span></div>
     <div class="exp-body">
-      <strong>Glühkathode K:</strong> Wird erhitzt → thermische Elektronenemission (glühelektrischer Effekt). Die Elektronen verlassen die Kathode mit vernachlässigbarer kinetischer Energie.<br><br>
-      <strong>Beschleunigungsgitter G:</strong> Liegt auf positiver Spannung U_B gegenüber der Kathode. Zieht Elektronen an und beschleunigt sie auf E_kin = e·U_B.<br><br>
-      <strong>Anode A:</strong> Liegt auf einem leicht negativen Potential U_G ≈ −0,5 bis −1 V gegenüber dem Gitter (Gegenspannung). Nur Elektronen, die am Gitter noch mindestens E_kin ≥ e·U_G haben, können gegen dieses Bremsfeld anlaufen und die Anode erreichen.<br><br>
-      <strong>Gasfüllung:</strong> Zwischen Gitter und Kathode befindet sich Gas (klassisch: Quecksilberdampf bei ~200°C, aber auch Neon, Argon). Die Elektronen können auf ihrem Weg mit den Gasatomen stoßen.<br><br>
-      <strong>Amperemeter I_A:</strong> Misst den Anodenstrom — wie viele Elektronen die Anode erreichen.
+      <strong>Glühkathode K:</strong> Emittiert Elektronen (thermisch).<br>
+      <strong>Beschleunigungsgitter G:</strong> Spannung U_B > 0 → beschleunigt Elektronen auf E_kin = e·U_B.<br>
+      <strong>Anode A:</strong> Gegenspannung U_G ≈ −0,5 V. Nur Elektronen mit genug Restenergie erreichen die Anode.<br>
+      <strong>Gasfüllung:</strong> Quecksilberdampf (klassisch) oder Neon. Elektronen stoßen mit Gasatomen.<br>
+      <strong>Amperemeter:</strong> Misst Anodenstrom I_A.
     </div>
   </div>
 
-  <h2 class="c-h2">Die Beobachtung — Das I-U-Diagramm</h2>
-  <p class="c-p">Man erhöht die Beschleunigungsspannung U_B langsam von 0 V aufwärts und trägt den Anodenstrom I_A auf:</p>
-
-  <ul class="c-list">
-    <li><strong>U_B von 0 bis ~4,9 V:</strong> Strom steigt zunächst an — mehr Elektronen erreichen die Anode</li>
-    <li><strong>U_B = 4,9 V:</strong> Strom bricht abrupt ein — drastischer Rückgang des Anodenstroms</li>
-    <li><strong>U_B von 4,9 bis ~9,8 V:</strong> Strom steigt wieder an</li>
-    <li><strong>U_B = 9,8 V:</strong> Zweiter Einbruch (= 2 × 4,9 V)</li>
-    <li><strong>U_B = 14,7 V:</strong> Dritter Einbruch (= 3 × 4,9 V)</li>
-    <li>Das Muster wiederholt sich mit konstantem Spannungsabstand ΔU = 4,9 V</li>
-  </ul>
-
-  <h2 class="c-h2">Erklärung der Einbrüche</h2>
-
+  <h2 class="c-h2">Beobachtung und Erklärung</h2>
   <div class="steps">
-    <div class="step">
-      <div class="step-num">1</div>
-      <div class="step-content">
-        <div class="step-title">Elastische Stöße (U_B &lt; 4,9 V)</div>
-        <div class="step-desc">Elektronen mit E_kin &lt; 4,9 eV stoßen zwar mit Hg-Atomen, können aber keine Energie übertragen — es gibt kein Energieniveau, auf das das Hg-Elektron mit so wenig Energie angehoben werden kann. Die Stöße sind elastisch: das Elektron bounced ab, behält seine Energie, und erreicht die Anode. Der Strom steigt mit U_B.</div>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-num">2</div>
-      <div class="step-content">
-        <div class="step-title">Inelastischer Stoß bei U_B = 4,9 V (Hg-Anregungsenergie)</div>
-        <div class="step-desc">Das Elektron hat genau 4,9 eV. Es trifft ein Hg-Atom und überträgt exakt 4,9 eV an das Hüllenelektron des Hg-Atoms, das dadurch vom Grundzustand auf das erste angeregte Niveau springt. Das stoßende Elektron verliert fast seine gesamte Energie: E_kin ≈ 0. Es kann das Gegenfeld U_G nicht überwinden und erreicht die Anode nicht. Strom bricht ein!</div>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-num">3</div>
-      <div class="step-content">
-        <div class="step-title">Weitere Beschleunigung und zweiter Einbruch</div>
-        <div class="step-desc">Nach dem inelastischen Stoß (kurz vor dem Gitter) wird das Elektron weiter beschleunigt. Bei U_B ≈ 9,8 V hat es nach dem ersten Stoß (der 4,9 eV kostet) noch genug Restweg, um erneut auf 4,9 eV beschleunigt zu werden, und macht einen zweiten inelastischen Stoß. → zweiter Einbruch bei 9,8 V = 2 × 4,9 V.</div>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-num">4</div>
-      <div class="step-content">
-        <div class="step-title">Lichtemission nach der Anregung</div>
-        <div class="step-desc">Das angeregte Hg-Atom befindet sich im angeregten Zustand nur etwa 10⁻⁸ s. Dann fällt sein Elektron zurück in den Grundzustand und emittiert ein Photon mit E = 4,9 eV → Wellenlänge 254 nm (UV-Licht). Bei Neon-Gasfüllung (sichtbares Licht!) sieht man leuchtende Schichten im Rohr — genau dort, wo die inelastischen Stöße stattfinden.</div>
-      </div>
-    </div>
+    <div class="step"><div class="step-num">1</div><div class="step-content"><div class="step-title">Elastische Stöße (U_B &lt; 4,9 V)</div><div class="step-desc">Elektronen mit E_kin &lt; 4,9 eV können kein Energieniveau des Hg anregen → elastische Stöße → Elektronen behalten Energie → erreichen Anode → Strom steigt.</div></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-content"><div class="step-title">Inelastischer Stoß bei U_B = 4,9 V</div><div class="step-desc">Elektron hat genau 4,9 eV → überträgt alles an Hg-Atom (Anregung auf 1. Niveau) → Elektron hat E_kin ≈ 0 → kann Gegenfeld nicht überwinden → erreicht Anode nicht → Strom bricht ein!</div></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-content"><div class="step-title">Zweiter Einbruch bei 9,8 V = 2 × 4,9 V</div><div class="step-desc">Nach dem ersten Stoß wird Elektron weiter beschleunigt. Bei 9,8 V macht es einen zweiten inelastischen Stoß. Muster wiederholt sich alle 4,9 V.</div></div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-content"><div class="step-title">Lichtemission</div><div class="step-desc">Angeregtes Hg-Atom fällt zurück in Grundzustand → emittiert Photon mit E = 4,9 eV → λ ≈ 254 nm (UV). Bei Neon: sichtbares Leuchten in Schichten!</div></div></div>
   </div>
 
-  <div class="formula-block">
-    <div class="formula-label">Anregungsenergie aus dem Experiment</div>
-    <div class="formula-main">ΔE = e · ΔU</div>
-    <div class="formula-desc">ΔU: Spannungsabstand zwischen benachbarten Einbrüchen  |  e: Elementarladung<br>Für Quecksilber: ΔU = 4,9 V → ΔE = 1,602×10⁻¹⁹ × 4,9 = 7,85×10⁻¹⁹ J = 4,9 eV</div>
-  </div>
+  <div class="formula-block"><div class="formula-label">Anregungsenergie aus Spannungsabstand</div><div class="formula-main">ΔE = e · ΔU</div><div class="formula-desc">ΔU: Spannungsabstand zwischen den Einbrüchen  |  Für Hg: ΔU = 4,9 V → ΔE = 4,9 eV</div></div>
+  <div class="formula-block"><div class="formula-label">Wellenlänge des emittierten Lichts</div><div class="formula-main">λ = h · c / ΔE = 1240 eV·nm / 4,9 eV ≈ 254 nm</div></div>
 
-  <div class="formula-block">
-    <div class="formula-label">Wellenlänge des emittierten Lichts</div>
-    <div class="formula-main">λ = h · c / ΔE = 1240 eV·nm / 4,9 eV ≈ 254 nm</div>
-    <div class="formula-desc">Für Quecksilber: UV-Licht (254 nm)  |  Für Neon: Sichtbares orangefarbenes Licht (~585 nm)</div>
-  </div>
-
-  <div class="box box-gold">
-    <div class="box-title">⭐ Leuchtstreifen bei Neon</div>
-    <div class="box-body">Bei Verwendung von Neon-Gas statt Quecksilber leuchtet das Gas sichtbar auf — man sieht die Anregungszonen als leuchtende Bänder. Der Abstand zwischen den Bändern entspricht dem mittleren freien Weg, den ein Elektron zurücklegt, bis es genug Energie (18,7 eV für Neon) für einen inelastischen Stoß gesammelt hat. Das macht den Versuch anschaulich sichtbar!</div>
-  </div>
-
-  <div class="box box-red">
-    <div class="box-title">🎯 Klausur — Das musst du können</div>
-    <div class="box-body">
-      1. Versuchsaufbau beschreiben: K (Elektronen) → G (Beschleunigung) → Gas → A (mit Gegenspannung U_G)<br>
-      2. Erklären: Strom steigt (elastische Stöße) → Einbruch (inelastischer Stoß bei 4,9 eV) → steigt wieder<br>
-      3. Berechnen: ΔE = e·ΔU (aus Spannungsabstand der Einbrüche)<br>
-      4. Erklären: Warum leuchtet das Gas? (Angeregter Atom → Rückfall → Photon)<br>
-      5. Wellenlänge des emittierten Lichts berechnen: λ = hc/ΔE
-    </div>
-  </div>
+  <div class="box box-red"><div class="box-title">🎯 Klausur</div><div class="box-body">1. Aufbau beschreiben: K → Beschleunigung → Gas → A mit Gegenfeld<br>2. Elastisch vs. inelastischer Stoß erklären<br>3. ΔE = e·ΔU berechnen<br>4. Warum leuchtet das Gas? (Anregung → Rückfall → Photon)<br>5. λ = hc/ΔE berechnen</div></div>
 </section>
 
-<!-- ════════════════════════════════════════════════ -->
-<!-- 7. ABSORPTION -->
-<!-- ════════════════════════════════════════════════ -->
+<!-- ===== 7. ABSORPTION ===== -->
 <section id="s7" class="topic-section">
   <div class="section-tag">Thema 07</div>
-  <h1 class="section-title">Absorption &amp;<br>Emissionsspektren</h1>
-  <p class="section-subtitle">Warum jedes Element seine eigene "Licht-Fingerabdruck" hat — und wie man Sternenzusammensetzungen aus ihrem Licht abliest.</p>
+  <h1 class="section-title">Absorption &amp; Spektren</h1>
+  <p class="section-subtitle">Warum jedes Element seinen eigenen Licht-Fingerabdruck hat.</p>
 
-  <h2 class="c-h2">Was ist Absorption?</h2>
-  <p class="c-p">Absorption bedeutet: Ein Atom nimmt die Energie eines Photons auf und hebt sein Hüllenelektron von einem niedrigeren auf ein höheres Energieniveau. Das Photon wird dabei vollständig vernichtet.</p>
+  <h2 class="c-h2">Absorption</h2>
+  <p class="c-p">Ein Atom absorbiert ein Photon, wenn dessen Energie <em>exakt</em> einer Energiedifferenz zwischen zwei Niveaus entspricht. Das Elektron springt auf das höhere Niveau, das Photon wird vernichtet. Photonen mit falscher Energie passieren ungehindert.</p>
+  <div class="formula-block"><div class="formula-label">Resonanzbedingung</div><div class="formula-main">E_Photon = h · f = ΔE = E_n2 − E_n1</div><div class="formula-desc">Die Energie muss exakt passen — nicht mehr, nicht weniger!</div></div>
 
-  <div class="formula-block">
-    <div class="formula-label">Resonanzbedingung für Absorption</div>
-    <div class="formula-main">E<sub>Photon</sub> = h · f = ΔE = E<sub>n2</sub> − E<sub>n1</sub></div>
-    <div class="formula-desc">Die Energie des Photons muss EXAKT der Energiedifferenz entsprechen — nicht mehr, nicht weniger!<br>Photonen mit falscher Energie werden nicht absorbiert und passieren ungehindert.</div>
-  </div>
-
-  <p class="c-p">Der wichtige Unterschied zu klassischer Physik: Licht kann von Atomen nicht beliebig aufgenommen werden. Das Atom hat diskrete Niveaus → nur ganz bestimmte Photonenfrequenzen werden absorbiert (Resonanzabsorption).</p>
-
-  <h2 class="c-h2">Emissionsspektrum vs. Absorptionsspektrum</h2>
-
+  <h2 class="c-h2">Emissions- vs. Absorptionsspektrum</h2>
   <div class="two-col">
-    <div class="col-card">
-      <h4 style="color:var(--orange)">Emissionsspektrum</h4>
-      <p>Entsteht, wenn ein angeregtes Gas Licht aussendet. Hintergrund: schwarz. Helle farbige Linien bei bestimmten Wellenlängen. Jede Linie entspricht einem Übergang von höherem zu niedrigerem Energieniveau: ΔE = h·f.</p>
-    </div>
-    <div class="col-card">
-      <h4 style="color:var(--accent)">Absorptionsspektrum</h4>
-      <p>Entsteht, wenn weißes Licht durch kühles Gas geht. Hintergrund: bunter Regenbogen. Dunkle Linien (Lücken) dort, wo Photonen absorbiert wurden. Gleiche Wellenlängen wie im Emissionsspektrum!</p>
-    </div>
+    <div class="col-card"><h4 style="color:var(--orange)">Emissionsspektrum</h4><p>Angeregtes Gas leuchtet. Schwarzer Hintergrund mit hellen farbigen Linien bei bestimmten Wellenlängen.</p></div>
+    <div class="col-card"><h4 style="color:var(--accent)">Absorptionsspektrum</h4><p>Weißes Licht durch kühles Gas. Bunter Regenbogen mit dunklen Linien (Lücken) genau dort, wo absorbiert wird.</p></div>
   </div>
 
-  <div class="box box-gold">
-    <div class="box-title">⭐ Komplementaritätsprinzip der Spektren</div>
-    <div class="box-body">Die dunklen Linien des Absorptionsspektrums liegen EXAKT an denselben Stellen wie die hellen Linien des Emissionsspektrums desselben Elements. Denn es sind dieselben Übergänge — nur in umgekehrter Richtung. Das folgt direkt daraus, dass ΔE = h·f für Emission UND Absorption gilt.</div>
-  </div>
+  <div class="box box-gold"><div class="box-title">⭐ Komplementaritätsprinzip</div><div class="box-body">Die dunklen Linien des Absorptionsspektrums liegen EXAKT an denselben Stellen wie die hellen Linien des Emissionsspektrums — dieselben Übergänge, umgekehrte Richtung!</div></div>
 
-  <h2 class="c-h2">Fraunhofer-Linien — Die Sonne als Beispiel</h2>
-  <p class="c-p">Die Sonne emittiert ein breites kontinuierliches Spektrum (wie ein heißer Körper). Aber die äußere, kühlere Sonnengasatmosphäre absorbiert bestimmte Wellenlängen. Das Ergebnis: Das Sonnenlicht zeigt hunderte dunkle Absorptionslinien — die <strong>Fraunhofer-Linien</strong>.</p>
-  <p class="c-p">Durch Analyse dieser Linien kann man bestimmen, welche Elemente in der Sonnenatmosphäre vorkommen (Wasserstoff, Helium, Calcium, Natrium, ...). Das ist die Grundlage der astronomischen Spektroskopie!</p>
+  <p class="c-p"><strong>Fraunhofer-Linien:</strong> Die Sonnenatmosphäre absorbiert bestimmte Wellenlängen des Sonnenkontinuums → dunkle Linien im Sonnenlicht. Daraus kennt man die chemische Zusammensetzung der Sonne!</p>
 
-  <h2 class="c-h2">Balmer-Formel (für Wasserstoff)</h2>
-  <div class="formula-block">
-    <div class="formula-label">Balmer-Rydberg-Formel</div>
-    <div class="formula-main">1/λ = R<sub>H</sub> · (1/n₁² − 1/n₂²)</div>
-    <div class="formula-desc">R_H = 1,0974 × 10⁷ m⁻¹ (Rydberg-Konstante für Wasserstoff)<br>n₁: unteres Niveau (Endniveau)  |  n₂: oberes Niveau (Startniveau)  |  n₂ > n₁<br>Balmer-Serie: n₁ = 2, n₂ = 3, 4, 5, ... → sichtbares Licht!</div>
-  </div>
-
-  <div class="c-table-wrap">
-    <table class="c-table">
-      <tr><th>Übergang</th><th>Bezeichnung</th><th>Wellenlänge</th><th>Farbe</th></tr>
-      <tr><td>n=3 → n=2</td><td>H-alpha (Hα)</td><td>656,3 nm</td><td>Rot</td></tr>
-      <tr><td>n=4 → n=2</td><td>H-beta (Hβ)</td><td>486,1 nm</td><td>Blaugrün</td></tr>
-      <tr><td>n=5 → n=2</td><td>H-gamma (Hγ)</td><td>434,0 nm</td><td>Violett</td></tr>
-      <tr><td>n=6 → n=2</td><td>H-delta (Hδ)</td><td>410,2 nm</td><td>Tief-Violett</td></tr>
-    </table>
-  </div>
-
-  <div class="box box-red">
-    <div class="box-title">🎯 Klausur — Das musst du können</div>
-    <div class="box-body">
-      1. Erklären: Was ist Absorption? (Photon passt exakt zu Energielücke → wird absorbiert → Atom angeregt)<br>
-      2. Unterschied Emissions- vs. Absorptionsspektrum beschreiben<br>
-      3. Erklären, warum beide Spektren komplementär sind (gleiche Übergänge, umgekehrte Richtung)<br>
-      4. Berechnung: λ aus E_n-Formel → λ = hc/ΔE<br>
-      5. Fraunhofer-Linien erklären (Absorption in Sonnenatmosphäre)
-    </div>
-  </div>
+  <div class="box box-red"><div class="box-title">🎯 Klausur</div><div class="box-body">1. Resonanzbedingung: E_Photon = ΔE exakt<br>2. Unterschied Emissions- / Absorptionsspektrum<br>3. Warum sind beide komplementär?<br>4. λ aus Energieniveaus berechnen: λ = hc/ΔE</div></div>
 </section>
 
-<!-- ════════════════════════════════════════════════ -->
-<!-- 8. RÖNTGENSPEKTRUM -->
-<!-- ════════════════════════════════════════════════ -->
+<!-- ===== 8. RÖNTGENSPEKTRUM ===== -->
 <section id="s8" class="topic-section">
   <div class="section-tag">Thema 08</div>
-  <h1 class="section-title">Röntgenspektrum &amp;<br>Grenzwellenlänge</h1>
+  <h1 class="section-title">Röntgenspektrum &amp; Grenzwellenlänge</h1>
   <p class="section-subtitle">Wie hochenergetische Strahlung entsteht — und warum es eine minimale Wellenlänge gibt.</p>
 
   <h2 class="c-h2">Die Röntgenröhre</h2>
-  <p class="c-p">Röntgenstrahlen entstehen in einer Röntgenröhre (evakuierter Glaskolben). Der Aufbau ist einfach: Eine Glühkathode emittiert Elektronen, die durch eine Hochspannung U (typisch 10 kV bis 300 kV) stark beschleunigt werden. Sie prallen auf eine Metallanode (Antikathode, meist Wolfram oder Molybdän) und werden dort abgebremst.</p>
-
-  <h2 class="c-h2">Zwei Typen von Röntgenstrahlung</h2>
-
-  <h3 class="c-h3">1. Bremsstrahlung (kontinuierliches Spektrum)</h3>
-  <p class="c-p">Wenn ein schnelles Elektron in das Coulombfeld des Atomkerns eintritt, wird es abgelenkt und abgebremst. Eine abgebremste Ladung strahlt elektromagnetische Wellen ab — die Bremsstrahlung. Da die Elektronen unterschiedlich stark abgebremst werden, entsteht ein <strong>kontinuierliches Spektrum</strong>.</p>
-
-  <ul class="c-list">
-    <li>Ein Elektron kann in einem einzigen Stoß alle seine kinetische Energie abgeben (maximale Photonenergie)</li>
-    <li>Oder in mehreren Stößen jeweils nur einen Teil seiner Energie</li>
-    <li>Oder irgendwas dazwischen → deshalb kontinuierliches Spektrum</li>
-  </ul>
-
-  <h3 class="c-h3">2. Charakteristische Röntgenstrahlung (diskrete Linien)</h3>
-  <p class="c-p">Zusätzlich entstehen scharfe Linien bei bestimmten Wellenlängen. Diese entstehen so:</p>
-
-  <div class="steps">
-    <div class="step">
-      <div class="step-num">1</div>
-      <div class="step-content">
-        <div class="step-title">Inneres Elektronen wird herausgeschlagen</div>
-        <div class="step-desc">Das beschleunigte Elektron schlägt mit ausreichend Energie (E > Bindungsenergie) ein Elektron aus einer inneren Schale (K-Schale, n=1) des Anodenatoms heraus. Es entsteht eine Leerstelle in der K-Schale.</div>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-num">2</div>
-      <div class="step-content">
-        <div class="step-title">Elektron aus äußerer Schale füllt die Lücke</div>
-        <div class="step-desc">Ein Elektron aus der L-Schale (n=2) oder M-Schale (n=3) fällt in die freigewordene K-Schale. Dabei gibt es Energie ab — entsprechend der Energiedifferenz der beiden Schalen.</div>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-num">3</div>
-      <div class="step-content">
-        <div class="step-title">Röntgenphoton wird emittiert</div>
-        <div class="step-desc">Die Energiedifferenz wird als Röntgenphoton emittiert: E = E_L − E_K. Da die Schalenenergien elementspezifisch sind, sind auch diese Linien spezifisch: K_α: L→K, K_β: M→K, L_α: M→L.</div>
-      </div>
-    </div>
-  </div>
-
-  <h2 class="c-h2">Die Grenzwellenlänge λ<sub>min</sub></h2>
-  <p class="c-p">Das Wichtigste am Bremsspektrum ist die kurzwellige Grenze — die <strong>Grenzwellenlänge λ<sub>min</sub></strong>. Sie entsteht, weil ein Elektron maximal seine gesamte kinetische Energie in ein einzelnes Photon umwandeln kann:</p>
-
-  <div class="formula-block">
-    <div class="formula-label">Grenzwellenlänge (kurzwellige Grenze)</div>
-    <div class="formula-main">e · U = h · f<sub>max</sub> = h · c / λ<sub>min</sub></div>
-    <div class="formula-desc">Die kinetische Energie e·U des Elektrons wird vollständig in Photonenenergie umgewandelt</div>
-  </div>
-
-  <div class="formula-block">
-    <div class="formula-label">Grenzwellenlänge berechnen</div>
-    <div class="formula-main">λ<sub>min</sub> = h · c / (e · U)</div>
-    <div class="formula-desc">h·c = 1,986×10⁻²⁵ J·m  |  e = 1,602×10⁻¹⁹ C  |  U: Röhrenspannung in Volt<br>Je höher U → desto kleiner λ_min → desto energiereicher die Röntgenstrahlung</div>
-  </div>
-
-  <div class="box box-blue">
-    <div class="box-title">📐 Rechenbeispiel: Zahlenrechnung</div>
-    <div class="box-body">Bei U = 80 kV = 80.000 V:<br>λ_min = h·c/(e·U) = (6,626×10⁻³⁴ × 3×10⁸) / (1,602×10⁻¹⁹ × 80.000)<br>= 1,988×10⁻²⁵ / 1,282×10⁻¹⁴ ≈ 1,55×10⁻¹¹ m = 15,5 pm<br><br>Zum Vergleich: Atomradien liegen bei ~100 pm → Röntgenstrahlen dringen in Atome ein!</div>
-  </div>
-
-  <h2 class="c-h2">Gesamtes Röntgenspektrum — Zusammenfassung</h2>
-  <p class="c-p">Das vollständige Röntgenspektrum der Röntgenröhre setzt sich zusammen aus:</p>
-
+  <p class="c-p">Elektronen werden durch Hochspannung U (10–300 kV) beschleunigt und treffen auf eine Metallanode (Wolfram/Molybdän). Es entstehen zwei Typen von Röntgenstrahlung:</p>
   <div class="two-col">
-    <div class="col-card">
-      <h4>Bremsspektrum (kontinuierlich)</h4>
-      <p>Beginnt bei λ_min, hat ein Maximum bei ca. 1,5·λ_min, fällt dann ab. Hängt nur von der Beschleunigungsspannung U ab — nicht vom Anodenmaterial!</p>
-    </div>
-    <div class="col-card">
-      <h4>Charakteristische Linien</h4>
-      <p>Scharfe Peaks überlagern das Kontinuum. Position hängt nur vom Anodenmaterial ab (nicht von U). Entstehen erst ab einer Mindeststpannung (Ionisierungsenergie der Innenschale).</p>
-    </div>
+    <div class="col-card"><h4>Bremsstrahlung (kontinuierlich)</h4><p>Elektron wird im Coulombfeld des Kerns abgebremst → strahlt Photon ab. Verschiedene Abbremsgrade → kontinuierliches Spektrum. Abhängig nur von U, nicht vom Material.</p></div>
+    <div class="col-card"><h4>Charakteristische Strahlung (Linien)</h4><p>Elektron schlägt inneres Schalenelektron (K-Schale) heraus → äußeres Elektron füllt Lücke → Photon mit elementspezifischer Energie. Hängt nur vom Anodenmaterial ab.</p></div>
   </div>
 
-  <div class="box box-gold">
-    <div class="box-title">⭐ Wichtige Unterschiede merken</div>
-    <div class="box-body">Höhere Spannung U: λ_min wird kleiner (energiereicher), Bremsspektrum verschiebt sich. Charakteristische Linien bleiben an derselben Stelle!<br><br>Anderes Anodenmaterial: Bremsspektrum bleibt (gleiches U). Charakteristische Linien verschieben sich!</div>
-  </div>
+  <h2 class="c-h2">Die Grenzwellenlänge</h2>
+  <p class="c-p">Das Elektron kann maximal seine gesamte kinetische Energie e·U in ein einziges Photon umwandeln. Das ergibt die kurzwellige Grenze des Bremsspektrums:</p>
+  <div class="formula-block"><div class="formula-label">Grenzwellenlänge</div><div class="formula-main">λ_min = h · c / (e · U)</div><div class="formula-desc">e·U = h·f_max = h·c/λ_min  |  Je größer U → kleiner λ_min → energiereicher<br>Zahlenbeispiel: U = 50 kV → λ_min = hc/(e·50000) ≈ 24,9 pm</div></div>
 
-  <div class="box box-red">
-    <div class="box-title">🎯 Klausur — Das musst du können</div>
-    <div class="box-body">
-      1. Grenzwellenlänge berechnen: λ_min = h·c/(e·U)<br>
-      2. Erklären, warum es eine Grenzwellenlänge gibt (Elektron kann höchstens e·U übertragen)<br>
-      3. Unterschied Bremsstrahlung vs. charakteristische Strahlung erklären<br>
-      4. Wie entstehen die charakteristischen Linien? (Innerschalenionisation → Übergang → Photon)<br>
-      5. Einfluss von U und Anodenmaterial auf das Spektrum beschreiben
-    </div>
-  </div>
+  <div class="box box-gold"><div class="box-title">⭐ Merke: Was ändert was?</div><div class="box-body">Höhere Spannung U: λ_min kleiner (Bremsspektrum verschiebt sich). Charakteristische Linien bleiben!<br>Anderes Anodenmaterial: Bremsspektrum gleich. Charakteristische Linien verschieben sich!</div></div>
+
+  <div class="box box-red"><div class="box-title">🎯 Klausur</div><div class="box-body">1. λ_min = hc/(eU) berechnen<br>2. Warum gibt es eine Grenzwellenlänge? (max. e·U kann ein Photon bekommen)<br>3. Bremsstrahlung vs. charakteristische Strahlung erklären<br>4. Einfluss von U und Anodenmaterial</div></div>
 </section>
 
-<!-- ════════════════════════════════════════════════ -->
-<!-- 9. PRÄPARATION -->
-<!-- ════════════════════════════════════════════════ -->
+<!-- ===== 9. PRÄPARATION ===== -->
 <section id="s9" class="topic-section">
   <div class="section-tag">Thema 09</div>
   <h1 class="section-title">Präparation</h1>
-  <p class="section-subtitle">Wie man Quantenteilchen in einen definierten Zustand bringt — und warum das überhaupt nötig ist.</p>
+  <p class="section-subtitle">Wie man Quantenteilchen in einen definierten Zustand bringt.</p>
 
-  <h2 class="c-h2">Warum ist Präparation nötig?</h2>
-  <p class="c-p">In der klassischen Physik hat ein Objekt immer einen definierten Zustand (bestimmter Ort, bestimmte Geschwindigkeit). Man kann ihn messen, und die Messung verändert den Zustand nicht wesentlich.</p>
-  <p class="c-p">In der Quantenmechanik ist das grundlegend anders: Ohne gezielte Vorbereitung befindet sich ein Quantenteilchen in einem <strong>Überlagerungszustand</strong> (Superposition) — es hat keinen definierten Wert für Ort, Impuls oder andere Observablen. Eine Messung liefert dann ein zufälliges Ergebnis gemäß der Wahrscheinlichkeitsverteilung |ψ|².</p>
-
-  <div class="highlight-quote">Präparation: Ein gezielter experimenteller Prozess, der ein Quantenobjekt in einen bestimmten, bekannten Quantenzustand (Eigenzustand einer Observable) bringt.</div>
-
-  <h2 class="c-h2">Was ist ein Eigenzustand?</h2>
-  <p class="c-p">Ein Eigenzustand einer Observable (z. B. Impuls, Energie, Spin) ist ein Zustand, in dem das Teilchen einen exakt definierten, reproduzierbaren Wert für diese Observable hat. Die Messung dieser Observable in einem Eigenzustand liefert immer dasselbe Ergebnis — kein Zufall.</p>
-
-  <p class="c-p"><strong>Beispiel:</strong> Ein Elektron mit genau definiertem Impuls p₀ ist in einem Eigenzustand des Impulses. Jede Impulsmessung ergibt p₀.</p>
-
-  <h2 class="c-h2">Methoden der Präparation</h2>
+  <h2 class="c-h2">Was ist Präparation?</h2>
+  <p class="c-p">In der Quantenmechanik hat ein Teilchen ohne gezielte Vorbereitung keinen definierten Zustand — es befindet sich in einer Superposition. <strong>Präparation</strong> ist der gezielte experimentelle Prozess, der ein Quantenobjekt in einen bestimmten Eigenzustand bringt, sodass eine Messung ein vorhersagbares Ergebnis liefert.</p>
 
   <div class="exp-box">
-    <div class="exp-header">
-      <span class="exp-icon">⚡</span>
-      <span class="exp-title">Methode 1: Geschwindigkeitsselektor (Wienscher Filter)</span>
-    </div>
-    <div class="exp-body">
-      <strong>Prinzip:</strong> Elektrisches Feld (E) und magnetisches Feld (B) werden senkrecht übereinander und senkrecht zur Flugrichtung angelegt. Nur Teilchen mit der richtigen Geschwindigkeit, bei der sich elektrische und magnetische Kraft exakt aufheben, fliegen geradlinig durch eine Blende.<br><br>
-      <strong>Bedingung:</strong> F_E = F_L → q·E = q·v·B → v = E/B<br><br>
-      <strong>Ergebnis:</strong> Alle Teilchen, die die Selektionsblende passieren, haben exakt v = E/B. Der Impuls ist damit präpariert: p = m·v = m·E/B.
-    </div>
+    <div class="exp-header"><span class="exp-icon">⚡</span><span class="exp-title">Geschwindigkeitsselektor (Wienscher Filter)</span></div>
+    <div class="exp-body">E-Feld und B-Feld wirken entgegengesetzt. Nur Teilchen mit der richtigen Geschwindigkeit fliegen geradlinig durch die Selektionsblende:<br><br>F_E = F_L  →  q·E = q·v·B  →  <strong>v = E/B</strong><br><br>Alle Teilchen hinter der Blende haben exakt v = E/B → Impuls präpariert!</div>
   </div>
 
-  <div class="exp-box">
-    <div class="exp-header">
-      <span class="exp-icon">🧲</span>
-      <span class="exp-title">Methode 2: Stern-Gerlach-Apparat (Spinpräparation)</span>
-    </div>
-    <div class="exp-body">
-      <strong>Prinzip:</strong> Ein inhomogenes Magnetfeld übt auf Teilchen mit magnetischem Moment unterschiedliche Kräfte aus — je nach Spin-Orientierung. Ein Strahl von Silberatomen wird in zwei Teilstrahlen aufgespalten: Spin-up und Spin-down.<br><br>
-      <strong>Präparation:</strong> Durch Ausblenden eines der Teilstrahlen hat man Atome mit definiertem Spin (+ℏ/2 oder −ℏ/2) präpariert.
-    </div>
-  </div>
+  <p class="c-p"><strong>Messung als Präparation:</strong> Wenn eine Messung das Ergebnis x₀ liefert, kollabiert ψ auf den Eigenzustand zu x₀. Eine sofortige zweite Messung derselben Größe liefert wieder x₀ (das Teilchen wurde durch die Messung in diesen Zustand präpariert).</p>
 
-  <div class="exp-box">
-    <div class="exp-header">
-      <span class="exp-icon">🔆</span>
-      <span class="exp-title">Methode 3: Monochromatisches Licht / Energiepräparation</span>
-    </div>
-    <div class="exp-body">
-      <strong>Prisma oder Gitter:</strong> Weißes Licht wird nach Wellenlängen aufgefächert. Eine Blende lässt nur einen schmalen Wellenlängenbereich durch → Photonen mit definierter Energie E = h·c/λ.<br><br>
-      <strong>Atomare Energiepräparation:</strong> Durch Bestrahlung mit Licht der richtigen Frequenz (Resonanzlicht) kann ein Atom gezielt in ein bestimmtes angeregtes Energieniveau versetzt werden.
-    </div>
-  </div>
-
-  <h2 class="c-h2">Präparation durch Messung</h2>
-  <p class="c-p">Ein wichtiger Spezialfall: <strong>Jede Messung ist gleichzeitig eine Präparation</strong>. Wenn eine Messung das Ergebnis x₀ liefert (z. B. Ort = x₀), dann kollabiert die Wellenfunktion auf den Eigenzustand zu diesem Messwert. Das Teilchen ist danach in diesem Eigenzustand präpariert.</p>
-  <p class="c-p">Konsequenz: Eine sofortige zweite Messung derselben Observable liefert dasselbe Ergebnis x₀ (Reproduzierbarkeit). Eine Messung einer anderen, nicht-kompatiblen Observable (z. B. nach Ortsmessung den Impuls messen) liefert hingegen ein zufälliges Ergebnis — weil die neue Wellenfunktion kein Eigenzustand des Impulses ist.</p>
-
-  <h2 class="c-h2">Kompatible und inkompatible Observablen</h2>
-  <p class="c-p">Zwei Observablen (messbare Größen) heißen <strong>kompatibel</strong>, wenn man beide gleichzeitig beliebig scharf präparieren kann. Inkompatible Observablen haben gemeinsam keine Eigenzustände — man kann sie nicht gleichzeitig scharf kennen.</p>
-
-  <div class="two-col">
-    <div class="col-card">
-      <h4 style="color:var(--green)">Kompatibel (gleichzeitig messbar)</h4>
-      <p>Ort x und Ort y (verschiedene Richtungen). Energie und Drehimpuls in manchen Systemen. Man kann beide gleichzeitig beliebig genau kennen.</p>
-    </div>
-    <div class="col-card">
-      <h4 style="color:var(--red)">Inkompatibel (Unschärferelation!)</h4>
-      <p>Ort x und Impuls p_x. Energie E und Zeit t. Man kann NICHT beide gleichzeitig scharf kennen → Unschärferelation: Δx·Δp ≥ ℏ/2.</p>
-    </div>
-  </div>
-
-  <div class="box box-red">
-    <div class="box-title">🎯 Klausur — Das musst du können</div>
-    <div class="box-body">
-      1. Erklären: Was ist Präparation? (Gezielte Herstellung eines definierten Quantenzustands)<br>
-      2. Warum ist es nötig? (Quantenteilchen ohne Präparation in Superposition → kein definierter Zustand)<br>
-      3. Geschwindigkeitsselektor erklären und v = E/B herleiten<br>
-      4. Messung als Präparation: Kollaps → Eigenzustand → reproduzierbares Ergebnis<br>
-      5. Inkompatible Observablen benennen und mit Unschärferelation verbinden
-    </div>
-  </div>
+  <div class="box box-red"><div class="box-title">🎯 Klausur</div><div class="box-body">1. Präparation = gezielte Herstellung eines definierten Quantenzustands<br>2. Nötig weil: Ohne Präparation ist Teilchen in Superposition → zufälliges Messergebnis<br>3. Geschwindigkeitsselektor: v = E/B herleiten<br>4. Messung = gleichzeitig Präparation (Kollaps auf Eigenzustand)</div></div>
 </section>
 
-<!-- ════════════════════════════════════════════════ -->
-<!-- 10. TEILCHEN IN E UND B FELDERN -->
-<!-- ════════════════════════════════════════════════ -->
+<!-- ===== 10. E UND B FELDER ===== -->
 <section id="s10" class="topic-section">
   <div class="section-tag">Thema 10</div>
-  <h1 class="section-title">Teilchen in E- und<br>B-Feldern</h1>
-  <p class="section-subtitle">Wie geladene Teilchen durch elektrische und magnetische Felder gelenkt werden — die Grundlage aller Teilchenbeschleuniger.</p>
+  <h1 class="section-title">Teilchen in E- und B-Feldern</h1>
+  <p class="section-subtitle">Wie geladene Teilchen durch elektrische und magnetische Felder gelenkt werden.</p>
 
-  <h2 class="c-h2">Grundbegriffe</h2>
-  <p class="c-p">Geladene Teilchen (Elektronen, Protonen, Ionen) reagieren auf elektrische und magnetische Felder mit Kräften. Das ist die Grundlage für: Kathodenstrahlröhren (alte Fernseher), Massenspektrometer, Zyklotron, Synchrotron, Teilchenbeschleuniger (LHC), Elektronenmikroskope, Röntgenröhren.</p>
+  <h2 class="c-h2">Elektrisches Feld</h2>
+  <div class="formula-block"><div class="formula-label">Elektrische Kraft</div><div class="formula-main">F_E = q · E = q · U / d</div><div class="formula-desc">Richtung: + Ladung in Richtung E-Feld  |  Elektron (q = −e) entgegen E-Feld<br>Im Kondensator: E = U/d  |  Ablenkung wie schiefer Wurf → Parabel!</div></div>
+  <div class="formula-block"><div class="formula-label">Beschleunigung durch Spannung U</div><div class="formula-main">v = √(2 · q · U / m)</div><div class="formula-desc">Aus Energieerhaltung: q·U = ½mv²</div></div>
 
-  <h2 class="c-h2">Teilchen im elektrischen Feld (E-Feld)</h2>
+  <h2 class="c-h2">Magnetisches Feld — Lorentzkraft</h2>
+  <div class="formula-block"><div class="formula-label">Lorentzkraft (senkrecht zum Feld)</div><div class="formula-main">F_L = q · v · B</div><div class="formula-desc">Immer ⊥ zu v und B → verrichtet keine Arbeit → ändert nur Richtung, NICHT Betrag der Geschwindigkeit!<br>→ Kreisbahn im homogenen B-Feld</div></div>
+  <div class="formula-block"><div class="formula-label">Kreisbahnradius</div><div class="formula-main">r = m · v / (q · B)</div><div class="formula-desc">Aus F_L = F_Zentripetal: q·v·B = mv²/r → r = mv/(qB)<br>Größeres r: größere Masse, größere Geschwindigkeit, kleinere Ladung/B</div></div>
 
-  <div class="formula-block">
-    <div class="formula-label">Elektrische Kraft (Coulomb-Kraft)</div>
-    <div class="formula-main">F<sub>E</sub> = q · E = q · U / d</div>
-    <div class="formula-desc">q: Ladung [C]  |  E: elektrische Feldstärke [V/m = N/C]<br>Im Plattenkondensator: E = U/d  |  U: Spannung [V]  |  d: Plattenabstand [m]<br>Richtung: + Ladung in Richtung E  |  − Ladung (Elektron) entgegen E</div>
-  </div>
+  <h2 class="c-h2">Massenspektrometer</h2>
+  <div class="formula-block"><div class="formula-label">Massenbestimmung</div><div class="formula-main">m = q · B² · r² / (2 · U)</div><div class="formula-desc">Kombination aus r = mv/(qB) und v = √(2qU/m)<br>Ionen mit verschiedenen Massen → verschiedene Radien → Trennung möglich</div></div>
 
-  <h3 class="c-h3">Ablenkung im Plattenkondensator (Analogie: Schiefer Wurf)</h3>
-  <p class="c-p">Ein Elektron tritt horizontal mit Geschwindigkeit v₀ in einen Plattenkondensator (Länge L, Plattenabstand d, Spannung U) ein. Es erfährt eine konstante Beschleunigung senkrecht zur Bewegungsrichtung — ganz analog zum schiefen Wurf im Gravitationsfeld:</p>
-
-  <div class="formula-block">
-    <div class="formula-label">Ablenkung im E-Feld (Parabelbahngleichungen)</div>
-    <div class="formula-main">a = F/m = e·U / (m·d)   (Beschleunigung senkrecht)</div>
-    <div class="formula-desc">Horizontal: x = v₀·t → Durchflugzeit: t = L/v₀ (gleichförmig)<br>Vertikal: y = ½·a·t² = e·U·L² / (2·m·d·v₀²)  (gleichmäßig beschleunigt)<br>Ergibt eine Parabel: y ∝ x²</div>
-  </div>
-
-  <div class="formula-block">
-    <div class="formula-label">Geschwindigkeit nach Beschleunigung durch Spannung U</div>
-    <div class="formula-main">e · U = ½ · m · v²   →   v = √(2 · e · U / m)</div>
-    <div class="formula-desc">Energieerhaltung: Elektrische Energie → kinetische Energie<br>m_e = 9,109×10⁻³¹ kg  |  e = 1,602×10⁻¹⁹ C</div>
-  </div>
-
-  <h2 class="c-h2">Teilchen im magnetischen Feld (B-Feld)</h2>
-
-  <div class="formula-block">
-    <div class="formula-label">Lorentzkraft</div>
-    <div class="formula-main">F<sub>L</sub> = q · v · B · sin(α)</div>
-    <div class="formula-desc">q: Ladung  |  v: Geschwindigkeit  |  B: magnetische Flussdichte [T = kg/(A·s²)]<br>α: Winkel zwischen v und B  |  Für α = 90°: F_L = q·v·B (Maximum)</div>
-  </div>
-
-  <div class="box box-gold">
-    <div class="box-title">⭐ Entscheidender Unterschied: E-Feld vs. B-Feld</div>
-    <div class="box-body">
-      Elektrisches Feld: Kraft parallel (oder antiparallel) zur Bewegungsrichtung möglich → kann kinetische Energie ändern → Geschwindigkeit ändert sich!<br><br>
-      Magnetisches Feld (Lorentzkraft): Kraft IMMER senkrecht zur Bewegungsrichtung → verrichtet keine Arbeit → ändert NICHT den Betrag der Geschwindigkeit, nur die Richtung!
-    </div>
-  </div>
-
-  <h2 class="c-h2">Kreisbahn im Magnetfeld</h2>
-  <p class="c-p">Weil die Lorentzkraft stets senkrecht zur Bewegung steht (wie die Zentripetalkraft bei einer Kreisbahn), zwingt sie das Teilchen auf eine Kreisbahn:</p>
-
-  <div class="formula-block">
-    <div class="formula-label">Kreisbahn-Gleichgewicht</div>
-    <div class="formula-main">F<sub>L</sub> = F<sub>Zentripetal</sub>   →   q·v·B = m·v² / r</div>
-    <div class="formula-desc">Lorentzkraft = Zentripetalkraft  |  Vereinfachen durch v:</div>
-  </div>
-
-  <div class="formula-block">
-    <div class="formula-label">Kreisbahnradius im Magnetfeld</div>
-    <div class="formula-main">r = m · v / (q · B)</div>
-    <div class="formula-desc">Größerer Radius r: größere Masse m, größere Geschwindigkeit v, kleinere Ladung q, kleineres B<br>Die Umlaufzeit T = 2πr/v = 2πm/(qB) ist unabhängig von v! (Isochronie des Zyklotrons)</div>
-  </div>
-
-  <h2 class="c-h2">Das Massenspektrometer</h2>
-  <p class="c-p">Das Massenspektrometer nutzt die Kreisbahn im Magnetfeld, um Atome nach ihrer Masse zu trennen:</p>
-
-  <div class="steps">
-    <div class="step">
-      <div class="step-num">1</div>
-      <div class="step-content">
-        <div class="step-title">Ionenerzeugung</div>
-        <div class="step-desc">Atome werden ionisiert (z. B. durch Elektronenbeschuss). Es entstehen Ionen mit bekannter Ladung q (meist +e).</div>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-num">2</div>
-      <div class="step-content">
-        <div class="step-title">Beschleunigung durch Spannung U</div>
-        <div class="step-desc">Die Ionen werden durch Spannung U beschleunigt: q·U = ½·m·v² → v = √(2qU/m). Verschiedene Massen haben verschiedene Geschwindigkeiten!</div>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-num">3</div>
-      <div class="step-content">
-        <div class="step-title">Ablenkung im Magnetfeld</div>
-        <div class="step-desc">Im Magnetfeld B beschreiben die Ionen Halbkreise mit Radius r = mv/(qB). Ionen mit größerer Masse haben größeren Radius.</div>
-      </div>
-    </div>
-    <div class="step">
-      <div class="step-num">4</div>
-      <div class="step-content">
-        <div class="step-title">Massenbestimmung</div>
-        <div class="step-desc">Durch Messen des Radius r kann die Masse bestimmt werden: m = qBr/v = qB²r²/(2U). Isotope (gleiche Ladung, verschiedene Masse) landen an verschiedenen Positionen!</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="formula-block">
-    <div class="formula-label">Massenspektrometer — Massenbestimmung</div>
-    <div class="formula-main">m = q · B² · r² / (2 · U)</div>
-    <div class="formula-desc">Herleitung: v aus e·U = ½mv² einsetzen in r = mv/(qB)<br>r = m·√(2qU/m) / (qB) = √(2mU/q) / B → r² = 2mU/(qB²) → m = qB²r²/(2U)</div>
-  </div>
-
-  <h2 class="c-h2">Der Geschwindigkeitsselektor (Wienscher Filter)</h2>
-  <p class="c-p">Elektrisches und magnetisches Feld werden so überlagert, dass ihre Kräfte auf das geladene Teilchen entgegengesetzt wirken. Nur für Teilchen mit genau einer bestimmten Geschwindigkeit heben sich die Kräfte auf:</p>
-
-  <div class="formula-block">
-    <div class="formula-label">Geschwindigkeitsselektor — Gleichgewichtsbedingung</div>
-    <div class="formula-main">F<sub>E</sub> = F<sub>L</sub>   →   q·E = q·v·B   →   v = E / B</div>
-    <div class="formula-desc">Nur Teilchen mit v = E/B fliegen geradlinig durch eine Selektionsblende (werden präpariert)<br>Schnellere Teilchen: F_L > F_E → werden zum B-Feld-Pol abgelenkt<br>Langsamere Teilchen: F_E > F_L → werden zum E-Feld-Pol abgelenkt</div>
-  </div>
-
-  <h2 class="c-h2">Der Millikan-Versuch</h2>
   <div class="exp-box">
-    <div class="exp-header">
-      <span class="exp-icon">💧</span>
-      <span class="exp-title">Millikan-Versuch (1909) — Nachweis der Elementarladung</span>
-    </div>
-    <div class="exp-body">
-      <strong>Prinzip:</strong> Öltröpfchen werden zwischen zwei horizontalen Kondensatorplatten (Spannung U, Abstand d) gebracht. Durch Reibung beim Versprühen sind sie geladen.<br><br>
-      <strong>Gleichgewicht:</strong> Man stellt U so ein, dass das Tröpfchen schwebt — elektrische Kraft = Gravitationskraft:<br>
-      F_E = F_g  →  q·E = m·g  →  q·U/d = m·g  →  q = m·g·d / U<br><br>
-      <strong>Ergebnis:</strong> Millikan fand, dass alle gemessenen Ladungen ganzzahlige Vielfache von e = 1,602×10⁻¹⁹ C sind. Das beweist, dass die Ladung gequantelt ist — Elementarladung e existiert!
-    </div>
+    <div class="exp-header"><span class="exp-icon">💧</span><span class="exp-title">Millikan-Versuch</span></div>
+    <div class="exp-body">Geladenes Öltröpfchen schwebt zwischen Kondensatorplatten wenn F_E = F_g:<br>q·E = m·g  →  q·U/d = m·g  →  q = m·g·d/U<br><br>Ergebnis: q ist immer ganzzahliges Vielfaches von e = 1,602×10⁻¹⁹ C → Ladung ist gequantelt!</div>
   </div>
 
-  <h2 class="c-h2">Alle Formeln auf einen Blick</h2>
-  <div class="c-table-wrap">
-    <table class="c-table">
-      <tr><th>Situation</th><th>Formel</th><th>Hinweis</th></tr>
-      <tr><td>Elektrische Kraft</td><td>F = q·E = q·U/d</td><td>Parallel zu E</td></tr>
-      <tr><td>Lorentzkraft (senkrecht)</td><td>F = q·v·B</td><td>⊥ zu v und B, ändert nur Richtung</td></tr>
-      <tr><td>Kreisbahnradius</td><td>r = m·v/(q·B)</td><td>Aus F_L = F_Zentripetal</td></tr>
-      <tr><td>Beschleunigung durch U</td><td>v = √(2·q·U/m)</td><td>Aus Energieerhaltung</td></tr>
-      <tr><td>Geschwindigkeitsselektor</td><td>v = E/B</td><td>Aus F_E = F_L</td></tr>
-      <tr><td>Massenspektrometer</td><td>m = q·B²·r²/(2·U)</td><td>Kombiniert r und v</td></tr>
-      <tr><td>Millikan (schwebendes Tröpfchen)</td><td>q = m·g·d/U</td><td>Aus F_E = F_g</td></tr>
-    </table>
-  </div>
-
-  <div class="box box-red">
-    <div class="box-title">🎯 Klausur — Das musst du können</div>
-    <div class="box-body">
-      1. Lorentzkraft berechnen: F = q·v·B (senkrecht zum B-Feld)<br>
-      2. Kreisbahnradius herleiten und berechnen: r = mv/(qB)<br>
-      3. Geschwindigkeitsselektor herleiten: v = E/B<br>
-      4. Massenspektrometer erklären und Masse berechnen: m = qB²r²/(2U)<br>
-      5. Beschleunigung durch Spannung: v = √(2eU/m)<br>
-      6. Unterschied E-Feld / B-Feld: E ändert Geschwindigkeit, B nur Richtung!<br>
-      7. Parabelbahngleichungen im Plattenkondensator aufstellen
-    </div>
-  </div>
+  <div class="box box-red"><div class="box-title">🎯 Klausur</div><div class="box-body">1. F_L = q·v·B (Lorentzkraft)<br>2. r = mv/(qB) herleiten<br>3. Geschwindigkeitsselektor: v = E/B<br>4. Massenspektrometer: m = qB²r²/(2U)<br>5. Beschleunigung: v = √(2eU/m)<br>6. E-Feld ändert |v|, B-Feld nur Richtung!</div></div>
 </section>
 
-<!-- ════════════════════════════════════════════════ -->
-<!-- FORMELSAMMLUNG -->
-<!-- ════════════════════════════════════════════════ -->
+
+<!-- ===== 11. TUNNELEFFEKT ===== -->
+<section id="s11" class="topic-section">
+  <div class="section-tag">Thema 11</div>
+  <h1 class="section-title">Der Tunneleffekt</h1>
+  <p class="section-subtitle">Wie Quantenteilchen durch Wände hindurchtunneln können — klassisch unmöglich, quantenmechanisch unvermeidlich.</p>
+
+  <h2 class="c-h2">Das klassische Problem: Potentialbarriere</h2>
+  <p class="c-p">Klassisch gilt: Hat ein Teilchen weniger kinetische Energie als die Barriere hoch ist, wird es reflektiert — 100% sicher. In der Quantenmechanik gilt das nicht mehr. Ein Teilchen mit weniger Energie als die Barrierenhöhe kann die Barriere trotzdem mit einer gewissen Wahrscheinlichkeit durchqueren.</p>
+
+  <div class="compare-grid">
+    <div class="compare-cell klassisch"><h4>Klassisch (Ball gegen Wand)</h4><p>E_kin &lt; V₀ → Reflexion. Transmissionswahrscheinlichkeit T = 0. Keine Ausnahme.</p></div>
+    <div class="compare-cell quantum"><h4>Quantenmechanisch (Elektron)</h4><p>E_kin &lt; V₀ → meistens Reflexion, ABER T &gt; 0 → das Teilchen tunnelt mit endlicher Wahrscheinlichkeit durch!</p></div>
+  </div>
+
+  <h2 class="c-h2">Warum ist Tunneln möglich? — Die Wellenfunktion in der Barriere</h2>
+  <p class="c-p">Im klassisch verbotenen Bereich (E &lt; V₀) wird die Wellenfunktion nicht null — sie klingt exponentiell ab. Da |ψ|² die Aufenthaltswahrscheinlichkeit angibt, bedeutet das: Das Teilchen kann mit endlicher Wahrscheinlichkeit in der Barriere sein — und auch auf der anderen Seite auftauchen.</p>
+
+  <div class="exp-box">
+    <div class="exp-header"><span class="exp-icon">🌊</span><span class="exp-title">Wellenfunktion an einer Potentialbarriere</span></div>
+    <div class="exp-body">
+      <strong>Region I (vor der Barriere):</strong> Einlaufende + reflektierte Welle. Interferenz zwischen beiden → stehende Welle vor der Barriere.<br><br>
+      <strong>Region II (in der Barriere):</strong> E &lt; V₀ → Wellenzahl wird imaginär → kein Schwingen, sondern exponentielles Abklingen: ψ ~ e^(−κx). κ = √(2m(V₀−E)) / ℏ. Wichtig: ψ ist nicht null!<br><br>
+      <strong>Region III (hinter der Barriere):</strong> Falls die Barriere dünn genug ist, gilt |ψ|² ≠ 0 → durchgelaufene Welle existiert → Teilchen hat die Barriere durchtunnelt!
+    </div>
+  </div>
+
+  <h2 class="c-h2">Die Tunnelwahrscheinlichkeit</h2>
+  <div class="formula-block"><div class="formula-label">Tunnelwahrscheinlichkeit</div><div class="formula-main">T ≈ e<sup>−2κd</sup></div><div class="formula-desc">d: Breite der Barriere  |  T nimmt exponentiell mit d ab!<br>Kleine Änderung von d → riesige Änderung von T</div></div>
+  <div class="formula-block"><div class="formula-label">Abklingkonstante κ</div><div class="formula-main">κ = √(2m · (V₀ − E)) / ℏ</div><div class="formula-desc">V₀: Barrierenhöhe  |  E: Energie des Teilchens  |  V₀ − E: "fehlende" Energie<br>Größere Masse m → größeres κ → kleineres T → makroskopische Objekte tunneln nicht messbar!</div></div>
+
+  <div class="box box-gold"><div class="box-title">⭐ Warum tunneln nur kleine Teilchen?</div><div class="box-body">κ ∝ √m — Elektron (m = 9,1×10⁻³¹ kg): kleines κ → messbare Tunnelwahrscheinlichkeit.<br>Tennisball (m ≈ 0,06 kg): riesiges κ → T ≈ e^(−10³⁰) ≈ 0 — absolut nicht messbar!</div></div>
+
+  <h2 class="c-h2">Reale Anwendungen des Tunneleffekts</h2>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-content"><div class="step-title">Rastertunnelmikroskop (STM)</div><div class="step-desc">Eine Metallspitze wird nm-nah an eine Oberfläche gebracht. Elektronen tunneln durch den Vakuumspalt. Der Tunnelstrom hängt extrem empfindlich vom Abstand ab (T ∝ e^(−2κd)). Durch Abrastern lassen sich einzelne Atome auf Oberflächen abbilden. Nobelpreis 1986 (Binnig &amp; Rohrer).</div></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-content"><div class="step-title">Kernfusion in der Sonne</div><div class="step-desc">Protonen haben bei 15 Mio K klassisch NICHT genug Energie, um die Coulomb-Abstoßung zu überwinden. Dennoch findet Fusion statt — durch Quantentunneln durch die Coulomb-Barriere. Ohne Tunneleffekt würde die Sonne nicht leuchten!</div></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-content"><div class="step-title">Alpha-Zerfall radioaktiver Kerne</div><div class="step-desc">Ein Alpha-Teilchen sitzt im Kernpotentialtopf und tunnelt durch die Kernkraft-Barriere. Die Halbwertszeit hängt exponentiell von der Barrierenstärke ab → riesige Unterschiede bei verschiedenen Nukliden.</div></div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-content"><div class="step-title">Flash-Speicher (USB, SSD)</div><div class="step-desc">Elektronen tunneln durch dünne Oxidschichten auf Floating-Gates. So werden Bits gespeichert und gelöscht. Jedes Mal wenn du etwas auf deinem USB-Stick speicherst, nutzt du den Tunneleffekt!</div></div></div>
+  </div>
+
+  <h2 class="c-h2">Verbindung zur Unschärferelation</h2>
+  <p class="c-p">Qualitativ: Die Energie-Zeit-Unschärfe ΔE·Δt ≥ ℏ/2 erlaubt für sehr kurze Zeit Δt eine Energieunschärfe ΔE. Das Teilchen kann dadurch kurzzeitig "virtuell" genug Energie haben, um die Barriere zu überwinden. Das ist keine vollständige Herleitung, aber eine intuitive Erklärung.</p>
+
+  <div class="box box-red"><div class="box-title">🎯 Klausur</div><div class="box-body">1. Was ist der Tunneleffekt? Teilchen mit E &lt; V₀ durchquert Barriere mit Wahrscheinlichkeit T &gt; 0<br>2. Warum klassisch unmöglich? Warum quantenmechanisch möglich? (ψ klingt in Barriere ab, ist aber ≠ 0)<br>3. T ≈ e^(−2κd) interpretieren: dickere/höhere Barriere → kleineres T<br>4. κ = √(2m(V₀−E))/ℏ — was beeinflusst κ?<br>5. Mindestens eine Anwendung nennen und erklären</div></div>
+</section>
+
+<!-- ===== 12. POTENTIALTOPF ===== -->
+<section id="s12" class="topic-section">
+  <div class="section-tag">Thema 12</div>
+  <h1 class="section-title">Der Potentialtopf</h1>
+  <p class="section-subtitle">Warum ein eingesperrtes Teilchen nur bestimmte Energien haben kann — das einfachste Modell für Quantisierung.</p>
+
+  <h2 class="c-h2">Was ist ein Potentialtopf?</h2>
+  <p class="c-p">Ein Potentialtopf (auch: Potentialkasten, "Teilchen im Kasten") ist ein idealisiertes Modell: Ein Teilchen ist in einem Raumbereich der Breite L eingesperrt. Im Inneren ist das Potential V = 0, außerhalb V = ∞ (unendlich hohe Wände — das Teilchen kann nicht entkommen). Dieses Modell beschreibt real: Elektronen in Quantenpunkten, Nukleonen im Atomkern, Elektronen in bestimmten Molekülen.</p>
+
+  <div class="formula-block"><div class="formula-label">Potential des unendlichen Potentialtopfs</div><div class="formula-main">V(x) = 0 für 0 ≤ x ≤ L,&nbsp;&nbsp; V(x) = ∞ sonst</div><div class="formula-desc">Randbedingungen: ψ(0) = 0 und ψ(L) = 0 (Wellenfunktion muss an den Wänden verschwinden)</div></div>
+
+  <h2 class="c-h2">Stehende Wellen — Erlaubte Wellenfunktionen</h2>
+  <p class="c-p">Die Wellenfunktion muss an beiden Wänden null sein — genau wie eine beidseitig eingespannte Gitarrensaite. Es passen nur ganze Halbwellenlängen in den Topf!</p>
+
+  <div class="box box-blue"><div class="box-title">🎸 Analogie: Gitarrensaite der Länge L</div><div class="box-body">n=1: halbe Welle passt rein → λ₁ = 2L (Grundton)<br>n=2: eine ganze Welle → λ₂ = L (1. Oberschwingung)<br>n=3: anderthalb Wellen → λ₃ = 2L/3<br>Allgemein: λ_n = 2L/n<br><br>Beim Elektron im Topf gilt genau dasselbe — nur ist ψ keine mechanische Auslenkung, sondern eine Wahrscheinlichkeitsamplitude.</div></div>
+
+  <div class="formula-block"><div class="formula-label">Erlaubte Wellenlängen</div><div class="formula-main">λ_n = 2L / n &nbsp;&nbsp;&nbsp; (n = 1, 2, 3, ...)</div><div class="formula-desc">Bedingung: L = n · λ/2  |  n: Quantenzahl (n=0 verboten — wäre Nullfunktion)</div></div>
+  <div class="formula-block"><div class="formula-label">Erlaubte Wellenfunktionen</div><div class="formula-main">ψ_n(x) = √(2/L) · sin(n · π · x / L)</div><div class="formula-desc">Stehende Wellen mit (n−1) Knoten und n Maxima in |ψ|²<br>Normierungsfaktor √(2/L) stellt sicher: ∫|ψ|²dx = 1</div></div>
+
+  <h2 class="c-h2">Herleitung der quantisierten Energieniveaus</h2>
+  <p class="c-p">Aus der erlaubten Wellenlänge λ_n folgt über de Broglie der erlaubte Impuls, und daraus die kinetische Energie:</p>
+
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-content"><div class="step-title">Erlaubte Wellenlänge</div><div class="step-desc">λ_n = 2L/n — nur diese Wellen passen als stehende Wellen in den Topf (Randbedingungen!)</div></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-content"><div class="step-title">Impuls via de Broglie</div><div class="step-desc">p_n = h/λ_n = h·n/(2L)</div></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-content"><div class="step-title">Kinetische Energie (V=0 im Topf)</div><div class="step-desc">E_n = p_n²/(2m) = h²n²/(8mL²)</div></div></div>
+  </div>
+
+  <div class="formula-block"><div class="formula-label">Quantisierte Energieniveaus</div><div class="formula-main">E_n = n² · h² / (8 · m · L²)</div><div class="formula-desc">n = 1, 2, 3, ...  |  E_n ∝ n² (quadratische Abhängigkeit!)<br>E_n ∝ 1/L² (schmalerer Topf → höhere Energien — direkte Folge der Unschärferelation!)<br>E_n ∝ 1/m (leichtere Teilchen haben höhere Niveaus)</div></div>
+
+  <div class="energy-diagram">
+    <div style="font-size:11px;color:var(--text3);margin-bottom:16px;text-transform:uppercase;letter-spacing:1px">Potentialtopf — Energieniveaus</div>
+    <div class="energy-level"><div class="level-label">n = 4</div><div class="level-line" style="border-color:#9fa8da"></div><div class="level-energy">E₄ = 16·E₁</div></div>
+    <div class="level-gap"></div>
+    <div class="energy-level"><div class="level-label">n = 3</div><div class="level-line" style="border-color:#80cbc4"></div><div class="level-energy">E₃ = 9·E₁</div></div>
+    <div class="level-gap"></div>
+    <div class="energy-level"><div class="level-label">n = 2</div><div class="level-line" style="border-color:#80deea"></div><div class="level-energy">E₂ = 4·E₁</div></div>
+    <div class="level-gap" style="height:40px"></div>
+    <div class="energy-level"><div class="level-label" style="color:var(--accent)">n = 1</div><div class="level-line" style="border-color:var(--accent);border-width:3px"></div><div class="level-energy" style="color:var(--accent)">E₁ = h²/(8mL²)</div></div>
+    <div style="font-size:11px;color:var(--text3);margin-top:12px">Nullpunktsenergie E₁ &gt; 0 !</div>
+  </div>
+
+  <h2 class="c-h2">Die Nullpunktsenergie</h2>
+  <p class="c-p">Der Grundzustand n=1 hat die Energie E₁ = h²/(8mL²) &gt; 0. Das Teilchen kann <strong>niemals in Ruhe sein</strong> — auch nicht am absoluten Temperaturnullpunkt! Das ist die <em>Nullpunktsenergie</em>.</p>
+  <p class="c-p">Der Grund: Unschärferelation! Das Teilchen ist auf Δx ≈ L eingesperrt → Mindestimpuls Δp ≥ ℏ/(2L) → zwingend kinetische Mindestenergie. E_kin = 0 würde Δp = 0 bedeuten, was Δx = ∞ erfordern würde — Widerspruch zum eingesperrten Teilchen.</p>
+
+  <h2 class="c-h2">Aufenthaltswahrscheinlichkeit |ψ_n|²</h2>
+  <ul class="c-list">
+    <li><strong>n=1:</strong> Maximum in der Mitte (x = L/2). Keine Knoten.</li>
+    <li><strong>n=2:</strong> Zwei Maxima bei L/4 und 3L/4. Ein Knoten in der Mitte — das Elektron meidet die Mitte!</li>
+    <li><strong>n=3:</strong> Drei Maxima, zwei Knoten bei L/3 und 2L/3.</li>
+    <li>Allgemein: Zustand n hat (n−1) Knoten.</li>
+  </ul>
+
+  <h2 class="c-h2">Übergänge und Photonen</h2>
+  <div class="formula-block"><div class="formula-label">Photon beim Übergang n₂ → n₁</div><div class="formula-main">ΔE = E_n2 − E_n1 = (n₂² − n₁²) · h² / (8mL²)</div><div class="formula-desc">λ = h·c/ΔE  |  Anwendung: Quantenpunkte → Farbe durch Größe L abstimmbar!</div></div>
+
+  <h2 class="c-h2">Endlicher Potentialtopf — der reale Fall</h2>
+  <div class="two-col">
+    <div class="col-card"><h4 style="color:var(--orange)">Wellenfunktion dringt in die Wand ein</h4><p>Im realen Topf (endliche Tiefe V₀) ist ψ außerhalb nicht null, sondern klingt exponentiell ab — exakt wie beim Tunneleffekt! Das Teilchen hat endliche Aufenthaltswahrscheinlichkeit außerhalb.</p></div>
+    <div class="col-card"><h4 style="color:var(--accent)">Nur endlich viele Zustände</h4><p>Nur Zustände mit E &lt; V₀ sind gebunden. Tieferer/breiterer Topf → mehr gebundene Zustände. Für E &gt; V₀ ist das Teilchen frei (Ionisation).</p></div>
+  </div>
+
+  <div class="box box-blue"><div class="box-title">📐 Rechenbeispiel: Elektron in L = 0,5 nm</div><div class="box-body">E₁ = h²/(8·m_e·L²) = (6,626×10⁻³⁴)²/(8 × 9,109×10⁻³¹ × (5×10⁻¹⁰)²)<br>= 4,39×10⁻⁶⁷ / 1,82×10⁻⁴⁸ ≈ 2,41×10⁻¹⁹ J ≈ 1,51 eV<br><br>E₂ = 4·E₁ ≈ 6,02 eV  |  E₃ = 9·E₁ ≈ 13,5 eV<br>Übergang n=2→n=1: ΔE = 3·E₁ ≈ 4,52 eV → λ = 1240/4,52 ≈ 274 nm (UV)</div></div>
+
+  <div class="box box-red"><div class="box-title">🎯 Klausur</div><div class="box-body">1. Warum diskrete Energieniveaus? Randbedingungen → stehende Wellen → nur λ_n = 2L/n erlaubt → nur E_n = n²h²/(8mL²)<br>2. Herleitung: λ_n → p_n = h/λ_n → E_n = p²/(2m)<br>3. E_n = n²·h²/(8mL²) berechnen<br>4. Nullpunktsenergie: E₁ &gt; 0, Teilchen kann nicht ruhen (Unschärferelation!)<br>5. Schmalerer Topf → höhere Energien (wegen 1/L²)<br>6. Photon-Wellenlänge beim Übergang: λ = hc/ΔE</div></div>
+</section>
+
+
+<!-- ===== FORMELSAMMLUNG ===== -->
 <section id="formeln" class="topic-section">
   <div class="section-tag">Referenz</div>
   <h1 class="section-title">Formelsammlung</h1>
-  <p class="section-subtitle">Alle wichtigen Formeln und Konstanten auf einen Blick.</p>
+  <p class="section-subtitle">Alle Formeln und Konstanten auf einen Blick.</p>
 
   <h2 class="c-h2">Naturkonstanten</h2>
   <div class="const-grid">
-    <div class="const-card">
-      <div class="const-symbol">h</div>
-      <div class="const-value">6,626 × 10⁻³⁴ J·s</div>
-      <div class="const-name">Plancksches Wirkungsquantum</div>
-    </div>
-    <div class="const-card">
-      <div class="const-symbol">ℏ = h/2π</div>
-      <div class="const-value">1,055 × 10⁻³⁴ J·s</div>
-      <div class="const-name">Reduziertes Plancksches Quant</div>
-    </div>
-    <div class="const-card">
-      <div class="const-symbol">e</div>
-      <div class="const-value">1,602 × 10⁻¹⁹ C</div>
-      <div class="const-name">Elementarladung</div>
-    </div>
-    <div class="const-card">
-      <div class="const-symbol">c</div>
-      <div class="const-value">2,998 × 10⁸ m/s</div>
-      <div class="const-name">Lichtgeschwindigkeit (Vakuum)</div>
-    </div>
-    <div class="const-card">
-      <div class="const-symbol">m_e</div>
-      <div class="const-value">9,109 × 10⁻³¹ kg</div>
-      <div class="const-name">Elektronenmasse</div>
-    </div>
-    <div class="const-card">
-      <div class="const-symbol">m_p</div>
-      <div class="const-value">1,673 × 10⁻²⁷ kg</div>
-      <div class="const-name">Protonenmasse</div>
-    </div>
-    <div class="const-card">
-      <div class="const-symbol">1 eV</div>
-      <div class="const-value">1,602 × 10⁻¹⁹ J</div>
-      <div class="const-name">Elektronenvolt → Joule</div>
-    </div>
-    <div class="const-card">
-      <div class="const-symbol">h·c</div>
-      <div class="const-value">1240 eV·nm</div>
-      <div class="const-name">Nützliches Produkt</div>
-    </div>
+    <div class="const-card"><div class="const-symbol">h</div><div class="const-value">6,626 × 10⁻³⁴ J·s</div><div class="const-name">Plancksches Wirkungsquantum</div></div>
+    <div class="const-card"><div class="const-symbol">ℏ = h/2π</div><div class="const-value">1,055 × 10⁻³⁴ J·s</div><div class="const-name">Reduziertes Plancksches Quant</div></div>
+    <div class="const-card"><div class="const-symbol">e</div><div class="const-value">1,602 × 10⁻¹⁹ C</div><div class="const-name">Elementarladung</div></div>
+    <div class="const-card"><div class="const-symbol">c</div><div class="const-value">2,998 × 10⁸ m/s</div><div class="const-name">Lichtgeschwindigkeit</div></div>
+    <div class="const-card"><div class="const-symbol">m_e</div><div class="const-value">9,109 × 10⁻³¹ kg</div><div class="const-name">Elektronenmasse</div></div>
+    <div class="const-card"><div class="const-symbol">1 eV</div><div class="const-value">1,602 × 10⁻¹⁹ J</div><div class="const-name">Elektronenvolt → Joule</div></div>
+    <div class="const-card"><div class="const-symbol">h·c</div><div class="const-value">1240 eV·nm</div><div class="const-name">Nützliches Produkt für λ-Rechnungen</div></div>
   </div>
 
-  <h2 class="c-h2">Alle Themen</h2>
+  <h2 class="c-h2">Alle Formeln</h2>
   <div class="formula-grid">
-    <div class="formula-card">
-      <div class="formula-card-title">Photoeffekt</div>
-      <div class="formula-card-eq">E = h·f = h·c/λ</div>
-      <div class="formula-card-desc">Photonenenergie</div>
-    </div>
-    <div class="formula-card">
-      <div class="formula-card-title">Photoeffekt</div>
-      <div class="formula-card-eq">E_kin = h·f − W_A</div>
-      <div class="formula-card-desc">Einsteinsche Photogleichung</div>
-    </div>
-    <div class="formula-card">
-      <div class="formula-card-title">Photoeffekt</div>
-      <div class="formula-card-eq">e·U₀ = h·f − W_A</div>
-      <div class="formula-card-desc">Stoppspannung</div>
-    </div>
-    <div class="formula-card">
-      <div class="formula-card-title">Photoeffekt</div>
-      <div class="formula-card-eq">f_g = W_A / h</div>
-      <div class="formula-card-desc">Grenzfrequenz des Photoeffekts</div>
-    </div>
-    <div class="formula-card">
-      <div class="formula-card-title">De-Broglie</div>
-      <div class="formula-card-eq">λ = h / p = h / (m·v)</div>
-      <div class="formula-card-desc">Materiewellen-Wellenlänge</div>
-    </div>
-    <div class="formula-card">
-      <div class="formula-card-title">Doppelspalt</div>
-      <div class="formula-card-eq">d·sin(θ) = n·λ</div>
-      <div class="formula-card-desc">Maxima der Interferenz</div>
-    </div>
-    <div class="formula-card">
-      <div class="formula-card-title">Doppelspalt</div>
-      <div class="formula-card-eq">Δy = λ·L / d</div>
-      <div class="formula-card-desc">Streifenabstand auf Schirm</div>
-    </div>
-    <div class="formula-card">
-      <div class="formula-card-title">Wellenfunktion</div>
-      <div class="formula-card-eq">P(x) = |ψ(x)|²</div>
-      <div class="formula-card-desc">Wahrscheinlichkeitsdichte</div>
-    </div>
-    <div class="formula-card">
-      <div class="formula-card-title">Unschärferelation</div>
-      <div class="formula-card-eq">Δx · Δp ≥ ℏ/2</div>
-      <div class="formula-card-desc">Ort-Impuls-Unschärfe</div>
-    </div>
-    <div class="formula-card">
-      <div class="formula-card-title">Unschärferelation</div>
-      <div class="formula-card-eq">ΔE · Δt ≥ ℏ/2</div>
-      <div class="formula-card-desc">Energie-Zeit-Unschärfe</div>
-    </div>
-    <div class="formula-card">
-      <div class="formula-card-title">Bohr-Modell</div>
-      <div class="formula-card-eq">E_n = −13,6 eV / n²</div>
-      <div class="formula-card-desc">Energieniveaus Wasserstoff</div>
-    </div>
-    <div class="formula-card">
-      <div class="formula-card-title">Quantensprung</div>
-      <div class="formula-card-eq">λ = h·c / ΔE = 1240/ΔE[eV] nm</div>
-      <div class="formula-card-desc">Wellenlänge emittiertes Photon</div>
-    </div>
-    <div class="formula-card">
-      <div class="formula-card-title">Franck-Hertz</div>
-      <div class="formula-card-eq">ΔE = e · ΔU</div>
-      <div class="formula-card-desc">Anregungsenergie aus Spannungsabstand</div>
-    </div>
-    <div class="formula-card">
-      <div class="formula-card-title">Röntgen</div>
-      <div class="formula-card-eq">λ_min = h·c / (e·U)</div>
-      <div class="formula-card-desc">Grenzwellenlänge Bremsspektrum</div>
-    </div>
-    <div class="formula-card">
-      <div class="formula-card-title">E-Feld</div>
-      <div class="formula-card-eq">F_E = q·E = q·U/d</div>
-      <div class="formula-card-desc">Elektrische Kraft</div>
-    </div>
-    <div class="formula-card">
-      <div class="formula-card-title">B-Feld</div>
-      <div class="formula-card-eq">F_L = q·v·B</div>
-      <div class="formula-card-desc">Lorentzkraft (α = 90°)</div>
-    </div>
-    <div class="formula-card">
-      <div class="formula-card-title">Kreisbahn</div>
-      <div class="formula-card-eq">r = m·v / (q·B)</div>
-      <div class="formula-card-desc">Radius im Magnetfeld</div>
-    </div>
-    <div class="formula-card">
-      <div class="formula-card-title">Beschleunigung</div>
-      <div class="formula-card-eq">v = √(2·q·U / m)</div>
-      <div class="formula-card-desc">Endgeschwindigkeit nach Spannung U</div>
-    </div>
-    <div class="formula-card">
-      <div class="formula-card-title">Selektor</div>
-      <div class="formula-card-eq">v = E / B</div>
-      <div class="formula-card-desc">Wienscher Geschwindigkeitsselektor</div>
-    </div>
-    <div class="formula-card">
-      <div class="formula-card-title">Massenspektr.</div>
-      <div class="formula-card-eq">m = q·B²·r² / (2·U)</div>
-      <div class="formula-card-desc">Massenbestimmung</div>
-    </div>
+    <div class="formula-card"><div class="formula-card-title">Photoeffekt</div><div class="formula-card-eq">E = h·f = h·c/λ</div><div class="formula-card-desc">Photonenenergie</div></div>
+    <div class="formula-card"><div class="formula-card-title">Photoeffekt</div><div class="formula-card-eq">E_kin = h·f − W_A</div><div class="formula-card-desc">Einsteinsche Photogleichung</div></div>
+    <div class="formula-card"><div class="formula-card-title">Photoeffekt</div><div class="formula-card-eq">e·U₀ = h·f − W_A</div><div class="formula-card-desc">Stoppspannung</div></div>
+    <div class="formula-card"><div class="formula-card-title">Photoeffekt</div><div class="formula-card-eq">f_g = W_A / h</div><div class="formula-card-desc">Grenzfrequenz</div></div>
+    <div class="formula-card"><div class="formula-card-title">De-Broglie</div><div class="formula-card-eq">λ = h/p = h/(mv)</div><div class="formula-card-desc">Materiewellenlänge</div></div>
+    <div class="formula-card"><div class="formula-card-title">Doppelspalt</div><div class="formula-card-eq">d·sin(θ) = n·λ</div><div class="formula-card-desc">Maxima der Interferenz</div></div>
+    <div class="formula-card"><div class="formula-card-title">Doppelspalt</div><div class="formula-card-eq">Δy = λ·L / d</div><div class="formula-card-desc">Streifenabstand auf Schirm</div></div>
+    <div class="formula-card"><div class="formula-card-title">Wellenfunktion</div><div class="formula-card-eq">P(x) = |ψ(x)|²</div><div class="formula-card-desc">Wahrscheinlichkeitsdichte</div></div>
+    <div class="formula-card"><div class="formula-card-title">Unschärfe</div><div class="formula-card-eq">Δx · Δp ≥ ℏ/2</div><div class="formula-card-desc">Ort-Impuls-Unschärfe</div></div>
+    <div class="formula-card"><div class="formula-card-title">Unschärfe</div><div class="formula-card-eq">ΔE · Δt ≥ ℏ/2</div><div class="formula-card-desc">Energie-Zeit-Unschärfe</div></div>
+    <div class="formula-card"><div class="formula-card-title">Bohr-Modell</div><div class="formula-card-eq">E_n = −13,6 eV / n²</div><div class="formula-card-desc">Energieniveaus Wasserstoff</div></div>
+    <div class="formula-card"><div class="formula-card-title">Quantensprung</div><div class="formula-card-eq">λ[nm] = 1240 / ΔE[eV]</div><div class="formula-card-desc">Wellenlänge emittiertes Photon</div></div>
+    <div class="formula-card"><div class="formula-card-title">Franck-Hertz</div><div class="formula-card-eq">ΔE = e · ΔU</div><div class="formula-card-desc">Anregungsenergie aus ΔU</div></div>
+    <div class="formula-card"><div class="formula-card-title">Röntgen</div><div class="formula-card-eq">λ_min = h·c / (e·U)</div><div class="formula-card-desc">Grenzwellenlänge</div></div>
+    <div class="formula-card"><div class="formula-card-title">E-Feld</div><div class="formula-card-eq">F_E = q·E = q·U/d</div><div class="formula-card-desc">Elektrische Kraft</div></div>
+    <div class="formula-card"><div class="formula-card-title">Lorentzkraft</div><div class="formula-card-eq">F_L = q·v·B</div><div class="formula-card-desc">Magnetische Kraft (α=90°)</div></div>
+    <div class="formula-card"><div class="formula-card-title">Kreisbahn</div><div class="formula-card-eq">r = m·v / (q·B)</div><div class="formula-card-desc">Radius im Magnetfeld</div></div>
+    <div class="formula-card"><div class="formula-card-title">Beschleunigung</div><div class="formula-card-eq">v = √(2·q·U / m)</div><div class="formula-card-desc">Aus Energieerhaltung</div></div>
+    <div class="formula-card"><div class="formula-card-title">Selektor</div><div class="formula-card-eq">v = E / B</div><div class="formula-card-desc">Geschwindigkeitsselektor</div></div>
+    <div class="formula-card"><div class="formula-card-title">Massenspektr.</div><div class="formula-card-eq">m = q·B²·r² / (2·U)</div><div class="formula-card-desc">Massenbestimmung</div></div>
+    <div class="formula-card"><div class="formula-card-title">Tunneleffekt</div><div class="formula-card-eq">T ≈ e<sup>−2κd</sup></div><div class="formula-card-desc">Tunnelwahrscheinlichkeit</div></div>
+    <div class="formula-card"><div class="formula-card-title">Tunneleffekt</div><div class="formula-card-eq">κ = √(2m·(V₀−E)) / ℏ</div><div class="formula-card-desc">Abklingkonstante in der Barriere</div></div>
+    <div class="formula-card"><div class="formula-card-title">Potentialtopf</div><div class="formula-card-eq">λ_n = 2L / n</div><div class="formula-card-desc">Erlaubte Wellenlängen</div></div>
+    <div class="formula-card"><div class="formula-card-title">Potentialtopf</div><div class="formula-card-eq">E_n = n²·h² / (8·m·L²)</div><div class="formula-card-desc">Quantisierte Energieniveaus</div></div>
   </div>
 
-  <div class="box box-gold" style="margin-top: 40px;">
-    <div class="box-title">⭐ Letzter Tipp für die Klausur</div>
-    <div class="box-body">
-      Schreibe immer zuerst die allgemeine Formel hin, dann setze die Zahlen ein. Einheiten mitschreiben und prüfen! Die häufigsten Fehler: Vergessen, eV in Joule umzurechnen (×1,602×10⁻¹⁹), und Verwechslung von Wellenlänge und Frequenz.<br><br>
-      Merke: c = λ·f → f = c/λ und λ = c/f.<br>
-      Und: E[eV] → E[J] = E[eV] × 1,602×10⁻¹⁹<br><br>
-      Viel Erfolg! Du schaffst das. 💪
-    </div>
-  </div>
+  <div class="box box-gold" style="margin-top:40px"><div class="box-title">⭐ Letzter Tipp für die Klausur</div><div class="box-body">Immer zuerst die allgemeine Formel hinschreiben, dann Zahlen einsetzen. Einheiten mitschreiben!<br><br>Häufigste Fehler: eV nicht in Joule umgerechnet (×1,602×10⁻¹⁹). Wellenlänge und Frequenz verwechselt (c = λ·f). Vergessen dass E_n = −13,6 eV/n² ein negatives Vorzeichen hat.<br><br>Merke: λ[nm] = 1240/ΔE[eV] — diese Abkürzung spart enorm viel Zeit!<br><br>Viel Erfolg! Du schaffst das. 💪</div></div>
 </section>
 
-</div><!-- end #main -->
+</div>
 
 <script>
-// ── SCROLL-BASED ACTIVE NAV ──
 const sections = document.querySelectorAll('section[id]');
 const navItems = document.querySelectorAll('.nav-item');
 const progressFill = document.getElementById('progressFill');
-const currentSection = document.getElementById('currentSection');
-const sectionNames = {
-  hero: 'Übersicht',
-  s1: 'Photoeffekt',
-  s2: 'Welle-Teilchen-Dualismus',
-  s3: 'Überlagerung & Kollaps',
-  s4: 'Wellenpakete & Unschärfe',
-  s5: 'Diskrete Energiewerte',
-  s6: 'Franck-Hertz-Versuch',
-  s7: 'Absorption & Spektren',
-  s8: 'Röntgenspektrum',
-  s9: 'Präparation',
-  s10: 'E- und B-Felder',
-  formeln: 'Formelsammlung'
+const currentSectionEl = document.getElementById('currentSection');
+const names = {
+  hero:'Übersicht', s1:'Photoeffekt', s2:'Welle-Teilchen-Dualismus',
+  s3:'Überlagerung & Kollaps', s4:'Wellenpakete & Unschärfe',
+  s5:'Diskrete Energiewerte', s6:'Franck-Hertz-Versuch',
+  s7:'Absorption & Spektren', s8:'Röntgenspektrum', s9:'Präparation',
+  s10:'E- und B-Felder', s11:'Tunneleffekt', s12:'Potentialtopf',
+  formeln:'Formelsammlung'
 };
-
 function onScroll() {
   const scrollY = window.scrollY;
   const docH = document.documentElement.scrollHeight - window.innerHeight;
-  const pct = Math.min(100, (scrollY / docH) * 100);
-  progressFill.style.width = pct + '%';
-
-  let current = 'hero';
-  sections.forEach(s => {
-    if (scrollY >= s.offsetTop - 120) current = s.id;
-  });
-
+  progressFill.style.width = Math.min(100, (scrollY/docH)*100) + '%';
+  let cur = 'hero';
+  sections.forEach(s => { if (scrollY >= s.offsetTop - 120) cur = s.id; });
   navItems.forEach(item => {
     const href = item.getAttribute('href').slice(1);
-    item.classList.toggle('active', href === current);
+    item.classList.toggle('active', href === cur);
   });
-
-  currentSection.textContent = sectionNames[current] || '';
+  currentSectionEl.textContent = names[cur] || '';
 }
-
-window.addEventListener('scroll', onScroll, { passive: true });
+window.addEventListener('scroll', onScroll, {passive:true});
 onScroll();
 </script>
 </body>
